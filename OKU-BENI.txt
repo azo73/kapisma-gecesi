@@ -1,0 +1,26 @@
+KAPIŞMA GECESİ - ONLINE SÜRÜM
+
+NASIL OYNANIR
+1) Siteyi aç, adını yaz, "ODA KUR".
+2) Çıkan 5 haneli kodu ya da davet linkini arkadaşlarına yolla.
+3) Herkes kendi telefonundan girer. 2-12 kişi. Kurucu başlatır.
+
+SİTEYE ALMA (GitHub Pages)
+Bu dosyalar "kapisma-gecesi-paketi" klasörünün içinde durur (index.html en üstte).
+VS Code terminalinde o klasördeyken sırayla yaz:
+   git add .
+   git commit -m "Online surum"
+   git push
+Sonra github.com/azo73/kapisma-gecesi deposunda:
+   Settings > Pages > Deploy from a branch > main, /(root) > Save
+(Depo Public olmalı. Private ise: Settings > General > en altta Change visibility.)
+Birkaç dakika sonra adres: https://azo73.github.io/kapisma-gecesi/
+İçteki "kapisma-gecesi" klasörü eski (ikiye bölünen) sürüm; istersen silebilirsin.
+
+BİLMEN GEREKENLER
+- Kurucunun telefonu oyunun sunucusu gibi çalışır: ekranı açık, sayfa açık kalmalı.
+- Telefonlar ücretsiz herkese açık MQTT sunucuları üzerinden haberleşir
+  (HiveMQ, olmazsa EMQX ya da Mosquitto). Mesajlar oda koduyla şifrelenir.
+  Bu sunucuların süreklilik garantisi yoktur. Oyun tutarsa kendi sunucuna
+  ya da Firebase gibi bir servise geçmek gerekir.
+- Bir ağda (okul, iş yeri wifi) bağlanmazsa mobil veri dene.
