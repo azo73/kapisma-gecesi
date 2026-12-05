@@ -1,0 +1,17 @@
+KAPIŞMA GECESİ - YAYINLAMA
+
+1) Web (Vercel)
+   VS Code'da bu klasörü aç, terminale şunu yaz:  npx.cmd vercel --prod
+   "Link to existing project?" sorusuna n de, isim olarak kapisma-gecesi yaz.
+   Kuşatma, Prensin Yolu ya da KAGE DUEL projesini seçme, üstüne yazar.
+   Telefonda linki açıp "Ana ekrana ekle" deyince uygulama gibi çalışır.
+
+2) Soru eklemek istersen (index.html içinde)
+   BIL    : ['Kategori','Soru','DOĞRU','yanlış','yanlış','yanlış']
+   YAKIN  : ['Soru', cevap, 'birim']   (cevap yılsa sona ,1 ekle)
+   PING   : kategori adı
+   SAHNE  : {k:'Anlat', q:'görev'}  tartışma için a:'taraf 1', b:'taraf 2'
+
+3) Not
+   Vercel'in ücretsiz (Hobby) planı ticari kullanıma açık değil; reklam
+   koyacaksan Pro plana geçmen gerekir.
