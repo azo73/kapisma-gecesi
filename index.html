@@ -327,6 +327,11 @@ textarea{width:100%;min-height:96px;resize:none;border-radius:14px;background:va
 .stats tr.me td.n{color:var(--teal,#22d9cb)}
 .stats tr.off{opacity:.55}
 .stats small{display:block;margin-top:6px;font-size:10.5px;color:var(--mut);font-weight:500;line-height:1.5}
+.aw{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;min-height:22px}
+.aw span{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;border:1.5px solid var(--pc);color:var(--mut);background:var(--panel);transition:background .2s,color .2s}
+.aw span.y{background:var(--pc);color:#140f2b}.aw span.y::before{content:'✓ '}
+.nx{text-align:center;font-size:12.5px;color:var(--mut);min-height:16px}
+.aqb li .n small{font-size:11px}
 .moments{list-style:none;display:flex;flex-direction:column;gap:6px}
 .moments li{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:12px;padding:8px 12px;font-size:14px;animation:in .45s calc(var(--i)*.12s + 2s) both}
 .moments li em{font-style:normal;font-size:24px}
@@ -361,104 +366,50 @@ textarea{width:100%;min-height:96px;resize:none;border-radius:14px;background:va
 <div id="banner"></div>
 <div id="toast"></div>
 <script>
-const DATA_VER=3;
+const DATA_VER=4;
 // Kapışma Gecesi soru bankası
 // bil: [kategori, soru, DOĞRU, yanlış, yanlış, yanlış]
 const BIL = [
  ['Coğrafya','Yüz ölçümü en büyük ilimiz hangisi?','Konya','Sivas','Ankara','Erzurum'],
  ['Coğrafya','Yüz ölçümü en küçük ilimiz hangisi?','Yalova','Kilis','Bartın','Osmaniye'],
- ['Coğrafya','Dünyanın en büyük okyanusu hangisi?','Pasifik','Atlas','Hint','Arktik'],
- ['Coğrafya','Japonya’nın başkenti neresi?','Tokyo','Kyoto','Osaka','Hiroşima'],
  ['Coğrafya','Avustralya’nın başkenti neresi?','Kanberra','Sidney','Melbourne','Perth'],
  ['Coğrafya','Kanada’nın başkenti neresi?','Ottawa','Toronto','Vancouver','Montreal'],
  ['Coğrafya','Brezilya’nın başkenti neresi?','Brasília','Rio de Janeiro','São Paulo','Salvador'],
- ['Coğrafya','Gize piramitleri hangi şehrin yanında?','Kahire','İskenderiye','Luksor','Asvan'],
  ['Coğrafya','Nemrut Dağı’ndaki dev heykel başları hangi ilde?','Adıyaman','Malatya','Bitlis','Şanlıurfa'],
- ['Coğrafya','Göreme’deki peribacaları hangi ilimizde?','Nevşehir','Konya','Amasya','Eskişehir'],
- ['Coğrafya','Sümela Manastırı hangi ilde?','Trabzon','Rize','Artvin','Giresun'],
- ['Coğrafya','Pamukkale travertenleri hangi ilde?','Denizli','Aydın','Muğla','Burdur'],
  ['Coğrafya','Efes Antik Kenti hangi ilde?','İzmir','Aydın','Antalya','Muğla'],
  ['Coğrafya','Göbeklitepe hangi ilde?','Şanlıurfa','Mardin','Diyarbakır','Gaziantep'],
- ['Coğrafya','Yüz ölçümü en büyük ülke hangisi?','Rusya','Kanada','Çin','ABD'],
- ['Coğrafya','Türkiye’nin en yüksek dağı hangisi?','Ağrı Dağı','Erciyes','Kaçkar','Süphan'],
- ['Coğrafya','Türkiye’nin en büyük gölü hangisi?','Van Gölü','Tuz Gölü','Beyşehir Gölü','Eğirdir Gölü'],
  ['Coğrafya','Hangisi Türkiye’nin komşusu değil?','Ürdün','Gürcistan','Bulgaristan','İran'],
- ['Coğrafya','Bayrağında akçaağaç yaprağı olan ülke?','Kanada','İsviçre','Lübnan','Peru'],
- ['Coğrafya','Japonya’nın para birimi nedir?','Yen','Yuan','Won','Rupi'],
 
- ['Tarih','İstanbul’u fetheden padişah kim?','Fatih Sultan Mehmet','Yavuz Sultan Selim','Kanuni Sultan Süleyman','II. Bayezid'],
- ['Tarih','İstanbul hangi yıl fethedildi?','1453','1071','1299','1517'],
  ['Tarih','Malazgirt Savaşı hangi yıl yapıldı?','1071','1176','1048','1299'],
- ['Tarih','Cumhuriyet hangi yıl ilan edildi?','1923','1920','1919','1924'],
  ['Tarih','TBMM hangi yıl açıldı?','1920','1919','1922','1923'],
- ['Tarih','Atatürk Samsun’a hangi tarihte çıktı?','19 Mayıs 1919','23 Nisan 1920','30 Ağustos 1922','29 Ekim 1923'],
- ['Tarih','“Nutuk” kimin eseri?','Atatürk','İsmet İnönü','Halide Edib','Namık Kemal'],
  ['Tarih','Mimar Sinan’ın “ustalık eserim” dediği cami?','Selimiye','Süleymaniye','Şehzade','Sultanahmet'],
 
- ['Bilim','Güneş’e en yakın gezegen hangisi?','Merkür','Venüs','Mars','Dünya'],
- ['Bilim','“Kızıl Gezegen” hangisi?','Mars','Venüs','Jüpiter','Satürn'],
- ['Bilim','Güneş Sistemi’nin en büyük gezegeni?','Jüpiter','Satürn','Neptün','Uranüs'],
- ['Bilim','İnsan vücudunun en büyük organı hangisi?','Deri','Karaciğer','Beyin','Akciğer'],
- ['Bilim','“Au” hangi elementin sembolü?','Altın','Gümüş','Alüminyum','Argon'],
- ['Bilim','“Fe” hangi elementin sembolü?','Demir','Flor','Fosfor','Kurşun'],
- ['Bilim','Bitkiler fotosentezde havadan hangi gazı alır?','Karbondioksit','Oksijen','Azot','Hidrojen'],
- ['Bilim','Havada en çok bulunan gaz hangisi?','Azot','Oksijen','Karbondioksit','Argon'],
- ['Bilim','En hızlı kara hayvanı hangisi?','Çita','Aslan','At','Ceylan'],
  ['Bilim','Yarasa hangi hayvan grubundandır?','Memeli','Kuş','Sürüngen','Böcek'],
- ['Bilim','Penguen hangi hayvan grubundandır?','Kuş','Memeli','Balık','Sürüngen'],
  ['Bilim','Ahtapotun kaç kalbi vardır?','3','1','2','8'],
  ['Bilim','Elmas hangi elementten oluşur?','Karbon','Silisyum','Kalsiyum','Demir'],
- ['Bilim','Şimşeği gök gürültüsünden önce fark etmemizin sebebi?','Işık sesten hızlı','Ses ışıktan hızlı','Bulut sesi tutuyor','Kulak geç algılıyor'],
  ['Bilim','Zürafanın boynunda kaç omur vardır?','7','14','21','33'],
- ['Bilim','Dünyanın en büyük hayvanı hangisi?','Mavi balina','Afrika fili','Balina köpek balığı','Zürafa'],
- ['Bilim','Arı peteğinin gözleri hangi şekildedir?','Altıgen','Beşgen','Kare','Sekizgen'],
 
- ['Sanat & Edebiyat','Mona Lisa’yı kim yaptı?','Leonardo da Vinci','Michelangelo','Raffaello','Rembrandt'],
- ['Sanat & Edebiyat','“Yıldızlı Gece” tablosu kimin?','Van Gogh','Monet','Picasso','Dalí'],
- ['Sanat & Edebiyat','İstiklal Marşı’nın şairi kim?','Mehmet Akif Ersoy','Namık Kemal','Yahya Kemal','Ziya Gökalp'],
  ['Sanat & Edebiyat','İstiklal Marşı’nın bestecisi kim?','Osman Zeki Üngör','Ahmet Adnan Saygun','Cemal Reşit Rey','Ulvi Cemal Erkin'],
  ['Sanat & Edebiyat','“Çalıkuşu” romanının yazarı?','Reşat Nuri Güntekin','Halide Edib Adıvar','Yakup Kadri','Peyami Safa'],
  ['Sanat & Edebiyat','“Kürk Mantolu Madonna” kimin?','Sabahattin Ali','Sait Faik','Orhan Kemal','Ahmet Hamdi Tanpınar'],
  ['Sanat & Edebiyat','“Tutunamayanlar” kimin romanı?','Oğuz Atay','Yusuf Atılgan','Orhan Pamuk','Yaşar Kemal'],
  ['Sanat & Edebiyat','Nobel Edebiyat Ödülü alan Türk yazar?','Orhan Pamuk','Yaşar Kemal','Elif Şafak','Nazım Hikmet'],
  ['Sanat & Edebiyat','Nobel Kimya Ödülü alan Türk bilim insanı?','Aziz Sancar','Cahit Arf','Gazi Yaşargil','Behram Kurşunoğlu'],
- ['Sanat & Edebiyat','“Romeo ve Juliet” kimin eseri?','Shakespeare','Molière','Goethe','Dickens'],
- ['Sanat & Edebiyat','Gölge oyununda Karagöz’ün arkadaşı kim?','Hacivat','Keloğlan','Pişekâr','Nasreddin Hoca'],
  ['Sanat & Edebiyat','Nasreddin Hoca’nın türbesi hangi ilçede?','Akşehir','Sivrihisar','Beypazarı','Safranbolu'],
  ['Sanat & Edebiyat','“Küçük Prens”in yazarı kim?','Saint-Exupéry','Jules Verne','Victor Hugo','Charles Dickens'],
 
  ['Spor','Teniste “sıfır” sayıya ne denir?','Love','Zero','Nil','Out'],
  ['Spor','Voleybolda ilk dört set kaç sayıya oynanır?','25','21','30','15'],
- ['Spor','Naim Süleymanoğlu hangi sporun efsanesi?','Halter','Güreş','Boks','Judo'],
  ['Spor','Tarihî Kırkpınar güreşleri hangi ilde?','Edirne','Tekirdağ','Kırklareli','Balıkesir'],
- ['Spor','Satrançta “L” çizerek giden taş?','At','Fil','Kale','Vezir'],
  ['Spor','Yarışta damalı bayrak ne demek?','Yarış bitti','Tehlike var','Yağmur geliyor','Pite gir'],
- ['Spor','Olimpiyat bayrağında kaç halka var?','5','4','6','7'],
- ['Spor','Basketbolda bir takımdan sahada kaç kişi olur?','5','6','7','4'],
 
- ['Yemek','Klasik cacığın sebzesi hangisi?','Salatalık','Kabak','Marul','Havuç'],
- ['Yemek','Humusun ana malzemesi nedir?','Nohut','Fasulye','Mercimek','Bakla'],
  ['Yemek','Mıhlama (kuymak) hangi bölgenin lezzeti?','Karadeniz','Ege','Akdeniz','Güneydoğu'],
- ['Yemek','Klasik menemende hangisi olmaz?','Un','Yumurta','Domates','Biber'],
- ['Yemek','İskender kebap hangi şehirle anılır?','Bursa','Adana','Konya','Afyon'],
- ['Yemek','Tel kadayıf ve peynirle yapılan, sıcak servis edilen şerbetli tatlı hangisi?','Künefe','Baklava','Kazandibi','Revani'],
- ['Yemek','Türkiye’de en çok çay hangi ilimizde yetiştirilir?','Rize','Ordu','Sinop','Kastamonu'],
- ['Yemek','Suşi hangi ülke mutfağından?','Japonya','Çin','Tayland','Kore'],
  ['Yemek','Paella hangi ülkenin yemeği?','İspanya','İtalya','Portekiz','Meksika'],
- ['Yemek','Guacamole’nin ana malzemesi?','Avokado','Bezelye','Kivi','Salatalık'],
  ['Yemek','Hangisi baklagildir?','Mercimek','Pirinç','Buğday','Mısır'],
- ['Yemek','Ekmek hamurunu kabartan nedir?','Maya','Tuz','Zeytinyağı','Sirke'],
 
- ['Teknoloji','“WWW”deki ilk W ne demek?','World','Web','Wide','Wireless'],
- ['Teknoloji','1 bayt kaç bittir?','8','4','16','10'],
- ['Teknoloji','Bilgisayarda “kopyala” kısayolu?','Ctrl + C','Ctrl + V','Ctrl + X','Ctrl + K'],
- ['Teknoloji','“Geri al” kısayolu hangisi?','Ctrl + Z','Ctrl + Y','Ctrl + B','Ctrl + R'],
- ['Teknoloji','USB’deki “U” ne demek?','Universal','Unified','Ultra','User'],
 
  ['Hayat Tecrübesi','Tavadaki yağ alev aldı! Ne yaparsın?','Kapağını kapatırım','Su dökerim','Hızlıca üflerim','Tavayı dışarı taşırım'],
  ['Hayat Tecrübesi','Dilimlenen elmanın kararmasını ne geciktirir?','Limon suyu','Sıcakta bekletmek','Açıkta bırakmak','İnce ince doğramak'],
- ['Hayat Tecrübesi','Burun kanamasında doğrusu hangisi?','Öne eğilip burnu sıkmak','Başı geriye yatırmak','Sırtüstü uzanmak','Kuvvetlice sümkürmek'],
- ['Hayat Tecrübesi','Türkiye’de acil çağrı numarası?','112','155','110','118'],
  ['Hayat Tecrübesi','Hafif bir yanıkta ilk ne yapılır?','Serin suya tutmak','Diş macunu sürmek','Yoğurt sürmek','Yağ sürmek'],
  ['Hayat Tecrübesi','Taze yumurta suya konunca ne yapar?','Dibe batıp yan yatar','Yüzeye çıkar','Dibinde dimdik durur','Kendi kendine döner'],
  ['Hayat Tecrübesi','Evde gaz kokusu var. Hangisi YAPILMAZ?','Işığı açmak','Pencereyi açmak','Vanayı kapatmak','Dışarı çıkmak'],
@@ -498,35 +449,19 @@ const BIL = [
  ['Zihinden','Yarım saatin üçte biri kaç dakika?','10','15','20','5'],
  ['Zihinden','144 ÷ 12 = ?','12','14','11','16'],
  ['Zihinden','17 + 28 + 33 = ?','78','76','88','68'],
- ['Coğrafya','Dünyanın en yüksek dağı hangisi?','Everest','K2','Lhotse','Mont Blanc'],
- ['Coğrafya','Eyfel Kulesi hangi şehirde?','Paris','Lyon','Marsilya','Brüksel'],
- ['Coğrafya','Pisa Kulesi hangi ülkede?','İtalya','İspanya','Fransa','Yunanistan'],
  ['Coğrafya','Türkiye’de doğup yine Türkiye’de denize dökülen en uzun nehir hangisi?','Kızılırmak','Sakarya','Yeşilırmak','Gediz'],
- ['Coğrafya','Türkiye’nin en kalabalık ili hangisi?','İstanbul','Ankara','İzmir','Bursa'],
  ['Coğrafya','İstanbul Boğazı hangi iki denizi birbirine bağlar?','Karadeniz ve Marmara','Marmara ve Ege','Ege ve Akdeniz','Karadeniz ve Hazar'],
  ['Coğrafya','Çanakkale Boğazı hangi iki denizi birbirine bağlar?','Marmara ve Ege','Karadeniz ve Marmara','Ege ve Akdeniz','Akdeniz ve Karadeniz'],
  ['Coğrafya','Nil Nehri hangi denize dökülür?','Akdeniz','Kızıldeniz','Karadeniz','Hazar Denizi'],
- ['Coğrafya','Dünyanın en büyük kıtası hangisi?','Asya','Afrika','Kuzey Amerika','Avrupa'],
  ['Coğrafya','Dünyanın en küçük ülkesi hangisi?','Vatikan','Monako','San Marino','Lihtenştayn'],
  ['Tarih','Sakarya Meydan Muharebesi hangi yıl yapıldı?','1921','1920','1922','1919'],
  ['Tarih','Büyük Taarruz hangi yıl başladı?','1922','1921','1923','1920'],
  ['Tarih','Lozan Barış Antlaşması hangi yıl imzalandı?','1923','1920','1922','1924'],
- ['Tarih','Osmanlı Devleti’nin kurucusu kimdir?','Osman Bey','Orhan Bey','I. Murat','Yıldırım Bayezid'],
  ['Tarih','Türkiye’de kadınlara milletvekili seçme ve seçilme hakkı hangi yıl verildi?','1934','1923','1930','1946'],
  ['Tarih','Ankara Savaşı’nda Yıldırım Bayezid kimin karşısında yenildi?','Timur','Cengiz Han','Attila','Fatih Sultan Mehmet'],
- ['Tarih','Ay’a ilk ayak basan insan kimdir?','Neil Armstrong','Buzz Aldrin','Yuri Gagarin','John Glenn'],
- ['Tarih','Amerika Birleşik Devletleri’nin ilk başkanı kimdir?','George Washington','Abraham Lincoln','Thomas Jefferson','Benjamin Franklin'],
- ['Tarih','İkinci Dünya Savaşı hangi yıl sona erdi?','1945','1918','1939','1950'],
- ['Tarih','Mısır piramitlerini hangi uygarlık inşa etti?','Eski Mısırlılar','Romalılar','Persler','Sümerler'],
- ['Bilim','Suyun kimyasal formülü nedir?','H2O','CO2','O2','NaCl'],
- ['Bilim','İnsan kalbinde kaç oda (boşluk) vardır?','4','2','3','6'],
  ['Bilim','Kanın kırmızı rengini veren madde nedir?','Hemoglobin','Kolesterol','Kalsiyum','Glikoz'],
- ['Bilim','Güneş Sistemi’nde kaç gezegen vardır?','8','7','9','10'],
- ['Bilim','Sesin hiç yayılamadığı ortam hangisidir?','Boşluk','Su','Metal','Hava'],
  ['Bilim','Yumurtlayan memeli hangisidir?','Ornitorenk','Yarasa','Yunus','Kanguru'],
  ['Bilim','Elektrik akımının birimi nedir?','Amper','Volt','Watt','Ohm'],
- ['Bilim','Su deniz seviyesinde kaç santigrat derecede kaynar?','100','90','110','120'],
- ['Bilim','Balina hangi hayvan grubundandır?','Memeli','Balık','Sürüngen','Kuş'],
  ['Bilim','Güneş Sistemi’nin Güneş’e en uzak gezegeni hangisi?','Neptün','Uranüs','Satürn','Jüpiter'],
  ['Bilim','Kemik ve dişlerde bol bulunan mineral hangisidir?','Kalsiyum','Demir','Sodyum','Potasyum'],
  ['Sanat & Edebiyat','“Don Kişot” romanının yazarı kimdir?','Cervantes','Dante','Tolstoy','Balzac'],
@@ -535,20 +470,8 @@ const BIL = [
  ['Sanat & Edebiyat','“Dokuzuncu Senfoni”yi kim besteledi?','Beethoven','Mozart','Haydn','Schubert'],
  ['Sanat & Edebiyat','“İnce Memed” romanının yazarı kimdir?','Yaşar Kemal','Orhan Kemal','Kemal Tahir','Aziz Nesin'],
  ['Sanat & Edebiyat','“Sinekli Bakkal” romanının yazarı kimdir?','Halide Edib Adıvar','Reşat Nuri Güntekin','Peyami Safa','Refik Halit Karay'],
- ['Sanat & Edebiyat','“Harry Potter” serisinin yazarı kimdir?','J. K. Rowling','Roald Dahl','C. S. Lewis','J. R. R. Tolkien'],
  ['Sanat & Edebiyat','“Sefiller” romanının yazarı kimdir?','Victor Hugo','Balzac','Alexandre Dumas','Stendhal'],
- ['Spor','Futbolda bir takım sahada kaç oyuncuyla oynar?','11','10','9','12'],
- ['Spor','Futbol maçının normal süresi kaç dakikadır?','90','80','100','120'],
- ['Spor','Dünya Kupası kaç yılda bir yapılır?','4','2','3','5'],
  ['Spor','Wimbledon turnuvası hangi zeminde oynanır?','Çim','Kil','Sert zemin','Halı'],
- ['Spor','Voleybolda bir takım sahada kaç oyuncuyla oynar?','6','5','7','8'],
- ['Yemek','Ayran hangi iki ana malzemeyle yapılır?','Yoğurt ve su','Süt ve su','Yoğurt ve limon','Süt ve tuz'],
- ['Yemek','Yaprak sarmasında genellikle hangi yaprak kullanılır?','Asma yaprağı','Nane yaprağı','Maydanoz','Marul'],
- ['Yemek','Türk kahvesi hangi kapta pişirilir?','Cezve','Demlik','Güveç','Semaver'],
- ['Teknoloji','“Yapıştır” kısayolu hangisi?','Ctrl + V','Ctrl + C','Ctrl + P','Ctrl + A'],
- ['Teknoloji','“Kaydet” kısayolu hangisi?','Ctrl + S','Ctrl + K','Ctrl + D','Ctrl + Q'],
- ['Teknoloji','Hangisi bir internet tarayıcısıdır?','Chrome','Excel','Photoshop','WhatsApp'],
- ['Teknoloji','Hangisi bir işletim sistemidir?','Android','Chrome','Instagram','Excel'],
  ['Hayat Tecrübesi','Türkiye’de polis imdat hattı kaç?','155','112','110','156'],
  ['Deyimler','“Ağzı kulaklarında olmak” ne demek?','Çok sevinmek','Çok konuşmak','Uykusu gelmek','Çok yemek'],
  ['Deyimler','“Havadan sudan konuşmak” ne demek?','Önemsiz şeylerden konuşmak','Hava durumunu konuşmak','Gizli konuşmak','Bağırarak konuşmak'],
@@ -569,110 +492,52 @@ const BIL = [
  ['Zihinden','Karekökü 9 olan sayı kaçtır?','81','18','72','27'],
  ['Zihinden','50 liranın %20’si kaç liradır?','10','5','20','15'],
  ['Zihinden','12 × 12 = ?','144','124','132','154'],
- ["Coğrafya","Türkiye’nin en yüksek dağı hangisidir?","Ağrı Dağı","Erciyes","Uludağ","Kaçkar"],
- ["Coğrafya","Tamamı Türkiye sınırları içinde kalan en uzun nehrimiz hangisidir?","Kızılırmak","Sakarya","Fırat","Yeşilırmak"],
- ["Coğrafya","Türkiye’nin yüz ölçümü en büyük gölü hangisidir?","Van Gölü","Tuz Gölü","Beyşehir Gölü","Eğirdir Gölü"],
  ["Coğrafya","Afrika’nın en yüksek dağı hangisidir?","Kilimanjaro","Kenya Dağı","Atlas Dağları","Elgon"],
- ["Coğrafya","Dünyanın en büyük sıcak çölü hangisidir?","Sahra","Gobi","Kalahari","Arap Çölü"],
- ["Coğrafya","Avustralya’nın başkenti neresidir?","Canberra","Sidney","Melbourne","Perth"],
- ["Coğrafya","Kanada’nın başkenti neresidir?","Ottawa","Toronto","Montreal","Vancouver"],
- ["Coğrafya","Brezilya’nın başkenti neresidir?","Brasília","Rio de Janeiro","São Paulo","Salvador"],
- ["Coğrafya","Yüz ölçümü bakımından dünyanın en büyük ülkesi hangisidir?","Rusya","Kanada","Çin","ABD"],
- ["Coğrafya","Dünyanın en küçük ülkesi hangisidir?","Vatikan","Monako","San Marino","Lihtenştayn"],
- ["Coğrafya","Ekvator hangi kıtanın üzerinden geçer?","Afrika","Avrupa","Antarktika","Kuzey Amerika"],
  ["Coğrafya","Nüfusu en fazla olan ikinci ilimiz hangisidir?","Ankara","İzmir","Bursa","Antalya"],
- ["Coğrafya","Pamukkale travertenleri hangi ilimizdedir?","Denizli","Aydın","Muğla","Afyonkarahisar"],
- ["Coğrafya","Efes Antik Kenti hangi ilimizin sınırları içindedir?","İzmir","Aydın","Muğla","Manisa"],
- ["Coğrafya","Kommagene heykelleriyle ünlü Nemrut Dağı hangi ilimizdedir?","Adıyaman","Malatya","Şanlıurfa","Diyarbakır"],
  ["Coğrafya","Türkiye’nin en büyük adası olan Gökçeada hangi ile bağlıdır?","Çanakkale","İzmir","Balıkesir","Muğla"],
  ["Coğrafya","Dünyanın en büyük adası hangisidir? (kıtalar hariç)","Grönland","Yeni Gine","Borneo","Madagaskar"],
- ["Coğrafya","Hangi ülke “Doğan Güneşin Ülkesi” olarak bilinir?","Japonya","Çin","Güney Kore","Tayland"],
  ["Coğrafya","Katar’ın başkenti neresidir?","Doha","Dubai","Abu Dabi","Manama"],
  ["Coğrafya","Dünyanın en yüksek şelalesi hangisidir?","Angel Şelalesi","Niagara Şelalesi","Victoria Şelalesi","Iguazu Şelalesi"],
- ["Tarih","İstanbul’u fetheden Osmanlı padişahı kimdir?","II. Mehmed","Yavuz Sultan Selim","Kanuni Sultan Süleyman","I. Murad"],
- ["Tarih","Türkiye Büyük Millet Meclisi hangi tarihte açıldı?","23 Nisan 1920","29 Ekim 1923","19 Mayıs 1919","30 Ağustos 1922"],
  ["Tarih","Çanakkale Deniz Zaferi hangi tarihte kazanıldı?","18 Mart 1915","25 Nisan 1915","10 Ağustos 1915","30 Ekim 1918"],
  ["Tarih","Malazgirt Zaferi’ni kazanan Selçuklu sultanı kimdir?","Alparslan","Melikşah","Tuğrul Bey","Sencer"],
  ["Tarih","Roma İmparatorluğu’nun ilk imparatoru kimdir?","Augustus","Jül Sezar","Neron","Trajan"],
- ["Tarih","ABD’nin ilk başkanı kimdir?","George Washington","Abraham Lincoln","Thomas Jefferson","Benjamin Franklin"],
  ["Tarih","Hammurabi Kanunları hangi uygarlığa aittir?","Babil","Mısır","Hitit","Roma"],
  ["Tarih","Osmanlı’da ilk matbaayı kuran kişi kimdir?","İbrahim Müteferrika","Evliya Çelebi","Piri Reis","Katip Çelebi"],
  ["Tarih","Lale Devri hangi padişah döneminde yaşanmıştır?","III. Ahmed","II. Mahmud","I. Abdülhamid","IV. Murad"],
- ["Tarih","Ankara Savaşı’nda Yıldırım Bayezid’i yenen hükümdar kimdir?","Timur","Cengiz Han","Attila","Alparslan"],
- ["Tarih","Giza Piramitleri hangi uygarlığın eseridir?","Antik Mısır","Roma","Yunan","Babil"],
- ["Tarih","Zafer Bayramı hangi tarihte kutlanır?","30 Ağustos","29 Ekim","23 Nisan","19 Mayıs"],
- ["Tarih","Edirne’deki Selimiye Camii’ni kim yapmıştır?","Mimar Sinan","Mimar Kemaleddin","Mimar Vedat","Sedefkâr Mehmet Ağa"],
- ["Tarih","Atatürk’ün Samsun’a çıkışı hangi bayramla anılır?","19 Mayıs","23 Nisan","30 Ağustos","29 Ekim"],
  ["Bilim","Sofra tuzunun kimyasal formülü nedir?","NaCl","KCl","CaCO₃","NaOH"],
  ["Bilim","Işığın boşluktaki hızı yaklaşık kaç km/sn’dir?","300.000","30.000","3.000","3.000.000"],
- ["Bilim","Güneş Sistemi’nin en büyük gezegeni hangisidir?","Jüpiter","Satürn","Neptün","Uranüs"],
- ["Bilim","Güneş’e en yakın gezegen hangisidir?","Merkür","Venüs","Mars","Dünya"],
- ["Bilim","Kızıl Gezegen olarak bilinen gezegen hangisidir?","Mars","Venüs","Jüpiter","Merkür"],
- ["Bilim","İnsan vücudunun en büyük organı hangisidir?","Deri","Karaciğer","Akciğer","Bağırsak"],
  ["Bilim","Havanın en çok bulunan gazı hangisidir?","Azot","Oksijen","Karbondioksit","Argon"],
  ["Bilim","Altının element sembolü hangisidir?","Au","Ag","Al","At"],
  ["Bilim","Demirin element sembolü hangisidir?","Fe","De","Ir","Dm"],
- ["Bilim","Ses hangi ortamda yayılamaz?","Boşlukta","Suda","Havada","Çelikte"],
- ["Bilim","Mıknatıs aşağıdakilerden hangisini çeker?","Demir","Altın","Bakır","Alüminyum"],
- ["Bilim","Gökkuşağında hangi renk yoktur?","Pembe","Mor","Mavi","Turuncu"],
  ["Bilim","Penisilini bulan bilim insanı kimdir?","Alexander Fleming","Louis Pasteur","Thomas Edison","Robert Koch"],
- ["Bilim","Evrim teorisiyle tanınan bilim insanı kimdir?","Charles Darwin","Isaac Newton","Galileo Galilei","Gregor Mendel"],
- ["Bilim","Yerçekimi yasasıyla tanınan bilim insanı kimdir?","Isaac Newton","Albert Einstein","Nikola Tesla","Marie Curie"],
- ["Bilim","Görelilik kuramını geliştiren bilim insanı kimdir?","Albert Einstein","Stephen Hawking","Niels Bohr","Max Planck"],
- ["Bilim","Elektrik akımının birimi hangisidir?","Amper","Volt","Watt","Ohm"],
- ["Bilim","Su deniz seviyesinde kaç °C’de kaynar?","100","90","110","120"],
  ["Bilim","Uzaya çıkan ilk insan kimdir?","Yuri Gagarin","Neil Armstrong","Alan Shepard","Valentina Tereshkova"],
  ["Bilim","Frekansın birimi hangisidir?","Hertz","Newton","Joule","Pascal"],
- ["Sanat & Edebiyat","“Mona Lisa” tablosunun ressamı kimdir?","Leonardo da Vinci","Michelangelo","Rafael","Picasso"],
  ["Sanat & Edebiyat","Sistina Şapeli’nin tavan freskleri kimin eseridir?","Michelangelo","Leonardo da Vinci","Rembrandt","Caravaggio"],
  ["Sanat & Edebiyat","“Çığlık” tablosu hangi ressama aittir?","Edvard Munch","Van Gogh","Claude Monet","Salvador Dalí"],
- ["Sanat & Edebiyat","“Yıldızlı Gece” tablosunun ressamı kimdir?","Van Gogh","Claude Monet","Paul Cézanne","Gustav Klimt"],
  ["Sanat & Edebiyat","“Guernica” tablosunun ressamı kimdir?","Pablo Picasso","Salvador Dalí","Joan Miró","Francisco Goya"],
- ["Sanat & Edebiyat","“Çalıkuşu” romanının yazarı kimdir?","Reşat Nuri Güntekin","Halide Edib Adıvar","Yakup Kadri Karaosmanoğlu","Refik Halit Karay"],
- ["Sanat & Edebiyat","“Kürk Mantolu Madonna” romanının yazarı kimdir?","Sabahattin Ali","Peyami Safa","Oğuz Atay","Sait Faik Abasıyanık"],
- ["Sanat & Edebiyat","“Hamlet” oyununun yazarı kimdir?","William Shakespeare","Molière","Goethe","Oscar Wilde"],
- ["Sanat & Edebiyat","“Küçük Prens” kitabının yazarı kimdir?","Antoine de Saint-Exupéry","Jules Verne","Albert Camus","Victor Hugo"],
- ["Sanat & Edebiyat","Nobel Edebiyat Ödülü’nü kazanan Türk yazar kimdir?","Orhan Pamuk","Yaşar Kemal","Nazım Hikmet","Elif Şafak"],
  ["Sanat & Edebiyat","“Kuvayi Milliye Destanı”nın şairi kimdir?","Nazım Hikmet","Ahmet Haşim","Orhan Veli","Cemal Süreya"],
  ["Spor","2018 FIFA Dünya Kupası’nı hangi ülke kazandı?","Fransa","Hırvatistan","Brezilya","Almanya"],
  ["Spor","2022 FIFA Dünya Kupası’nı hangi ülke kazandı?","Arjantin","Fransa","Brezilya","Hırvatistan"],
  ["Spor","Türkiye 2002 Dünya Kupası’nı kaçıncı bitirdi?","3.","2.","1.","4."],
  ["Spor","Aşağıdakilerden hangisi tenisin dört Grand Slam turnuvasından biri değildir?","Monte Carlo","Wimbledon","Roland Garros","US Open"],
- ["Spor","“Cep Herkülü” lakaplı Türk halterci kimdir?","Naim Süleymanoğlu","Halil Mutlu","Taner Sağır","Hamza Yerlikaya"],
- ["Spor","Futbolda kaleci elleriyle topa hangi bölgede dokunabilir?","Ceza sahası","Orta saha","Kale alanının dışı","Sahanın her yeri"],
  ["Spor","Satrançta şahtan sonra en değerli taş hangisidir?","Vezir","Kale","At","Fil"],
- ["Spor","Bir futbol takımı sahaya kaç oyuncuyla çıkar?","11","10","9","12"],
- ["Spor","NBA maçları kaç çeyrekten oluşur?","4","2","3","5"],
- ["Spor","Bir voleybol takımı sahada kaç oyuncuyla oynar?","6","5","7","9"],
  ["Spor","Galatasaray hangi yıl UEFA Kupası’nı kazandı?","2000","1996","2002","1998"],
  ["Yemek","İskender kebap hangi ilimizle özdeşleşmiştir?","Bursa","Adana","Gaziantep","Urfa"],
- ["Yemek","Antep fıstığı hangi ilimizle özdeşleşmiştir?","Gaziantep","Siirt","Kahramanmaraş","Osmaniye"],
  ["Yemek","Mantı hangi ilimizle özdeşleşmiştir?","Kayseri","Sivas","Konya","Nevşehir"],
  ["Yemek","Çiğ köfte hangi ilimizle özdeşleşmiştir?","Şanlıurfa","Mardin","Elazığ","Malatya"],
- ["Yemek","Sushi hangi ülkenin mutfağına aittir?","Japonya","Çin","Kore","Tayland"],
- ["Yemek","Pizza hangi ülkenin mutfağından dünyaya yayılmıştır?","İtalya","Fransa","İspanya","Yunanistan"],
- ["Yemek","Paella hangi ülkenin yemeğidir?","İspanya","İtalya","Portekiz","Meksika"],
  ["Yemek","Tiramisu hangi ülkenin tatlısıdır?","İtalya","Fransa","Avusturya","İspanya"],
- ["Yemek","Hamurun kabarmasını sağlayan maddeye ne denir?","Maya","Tuz","Şeker","Nişasta"],
  ["Yemek","Peynir yapımında sütü kesen madde nedir?","Peynir mayası","Tuz","Limon tuzu","Karbonat"],
  ["Yemek","Dünyanın en pahalı baharatı hangisidir?","Safran","Kimyon","Pul biber","Karanfil"],
  ["Yemek","Kaymağıyla ünlü ilimiz hangisidir?","Afyonkarahisar","Eskişehir","Kayseri","Tokat"],
  ["Yemek","Kahve bitkisinin vatanı kabul edilen ülke hangisidir?","Etiyopya","Brezilya","Kolombiya","Yemen"],
  ["Teknoloji","USB’nin açılımında hangi kelime geçer?","Universal","United","Unique","Ultra"],
- ["Teknoloji","Windows işletim sistemi hangi şirketindir?","Microsoft","Apple","Google","IBM"],
- ["Teknoloji","Ctrl+C kısayolu ne yapar?","Kopyalar","Keser","Yapıştırır","Geri alır"],
- ["Teknoloji","Ctrl+Z kısayolu ne yapar?","Son işlemi geri alır","Kopyalar","Kaydeder","Yazdırır"],
- ["Teknoloji","Ctrl+V kısayolu ne yapar?","Yapıştırır","Kopyalar","Keser","Tümünü seçer"],
  ["Teknoloji","QR kodun açılımındaki “QR” neyi ifade eder?","Quick Response","Quality Reader","Quick Reader","Quantum Result"],
  ["Teknoloji","PDF’deki “F” neyi ifade eder?","Format","File","Form","Fast"],
  ["Teknoloji","HTML ne için kullanılır?","Web sayfası yapısı kurmak","Veritabanı yönetmek","Video düzenlemek","Ağ kablosu bağlamak"],
- ["Teknoloji","Bilgisayarın “beyni” olarak anılan parça hangisidir?","İşlemci","Ekran kartı","Güç kaynağı","Klavye"],
  ["Teknoloji","Bluetooth adını hangi kral isminden almıştır?","Harald Bluetooth","Viking Olaf","Kral Arthur","Charlemagne"],
  ["Hayat Tecrübesi","Deprem anında en doğru davranış hangisidir?","Çök-Kapan-Tutun","Asansöre binmek","Balkona çıkmak","Merdivenden koşmak"],
- ["Hayat Tecrübesi","Türkiye’de genel acil çağrı numarası nedir?","112","110","155","156"],
  ["Hayat Tecrübesi","Türkiye’de itfaiye numarası nedir?","110","112","155","177"],
  ["Hayat Tecrübesi","Yangın çıkınca hangisi tercih edilmelidir?","Merdiven","Asansör","Pencereden atlamak","Eşyaları toplamak"],
- ["Hayat Tecrübesi","Hafif bir yanığa ilk müdahale nedir?","Soğuk akan su","Diş macunu","Yağ sürmek","Buzu doğrudan koymak"],
  ["Hayat Tecrübesi","Burun kanamasında doğru davranış hangisidir?","Başı öne eğip burun kanatlarını sıkmak","Başı geriye atmak","Yatıp tavana bakmak","Burnu sürekli silmek"],
  ["Deyimler","“Ağzı kulaklarına varmak” ne demek?","Çok sevinmek","Çok öfkelenmek","Çok konuşmak","Çok yemek"],
  ["Deyimler","“Gözü pek” ne demek?","Cesur","Zengin","Çok uyuyan","Dikkatsiz"],
@@ -713,20 +578,10 @@ const BIL = [
  ["Zihinden","2, 4, 8, 16, … dizisinde sıradaki sayı kaçtır?","32","24","30","64"],
  ["Zihinden","23 + 49 = ?","72","62","82","71"],
  ["Zihinden","64 ÷ 4 = ?","16","14","18","12"],
- ["Hayvanlar","En hızlı kara hayvanı hangisidir?","Çita","Aslan","Kaplan","At"],
- ["Hayvanlar","En uzun boylu hayvan hangisidir?","Zürafa","Fil","Deve","Devekuşu"],
- ["Hayvanlar","Dünyanın en büyük hayvanı hangisidir?","Mavi balina","Fil","Köpekbalığı","Ahtapot"],
- ["Hayvanlar","Bir örümceğin kaç bacağı vardır?","8","6","10","4"],
  ["Hayvanlar","Aşağıdakilerden hangisi memelidir?","Yarasa","Penguen","Kertenkele","Kurbağa"],
- ["Hayvanlar","Aşağıdakilerden hangisi balık değildir?","Yunus","Köpekbalığı","Som","Ton"],
  ["Hayvanlar","Devenin hörgücünde ne depolanır?","Yağ","Su","Süt","Kum"],
- ["Hayvanlar","Kelebeğin larvasına ne denir?","Tırtıl","İribaş","Pupa","Kurtçuk"],
  ["Hayvanlar","Kurbağa yavrusuna ne denir?","İribaş","Tırtıl","Larva","Yavru kurbağa"],
  ["Hayvanlar","Uçamayan kuşlar arasında en büyüğü hangisidir?","Devekuşu","Penguen","Kivi","Emu"],
- ["Hayvanlar","Kovanda yumurtlayan arı hangisidir?","Ana arı","İşçi arı","Erkek arı","Bekçi arı"],
- ["Hayvanlar","Kutup ayıları hangi bölgede yaşar?","Kuzey Kutbu","Güney Kutbu","Sahra","Amazon"],
- ["Hayvanlar","Penguenler hangi bölgede yaşar?","Güney Kutbu çevresi","Kuzey Kutbu","Sahra","Himalayalar"],
- ["Vücut & Sağlık","İnsan kalbi kaç odacıktan oluşur?","4","2","3","6"],
  ["Vücut & Sağlık","Kanı süzüp atık maddeleri idrarla atan organ hangisidir?","Böbrek","Karaciğer","Mide","Akciğer"],
  ["Vücut & Sağlık","Vücudumuz D vitaminini en çok hangi kaynaktan üretir?","Güneş ışığı","Çay","Tuz","Ekmek"],
  ["Vücut & Sağlık","C vitamini eksikliğinde hangi hastalık görülür?","Skorbüt","Raşitizm","Kansızlık","Körlük"],
@@ -736,29 +591,173 @@ const BIL = [
  ["Vücut & Sağlık","Oksijen taşıyan kan hücreleri hangileridir?","Alyuvarlar","Akyuvarlar","Trombositler","Plazma"],
  ["Vücut & Sağlık","İnsan vücudunun normal ısısı yaklaşık kaç °C’dir?","37","35","39","41"],
  ["Vücut & Sağlık","Mide özsuyunda bulunan asit hangisidir?","Hidroklorik asit","Sülfürik asit","Sitrik asit","Asetik asit"],
- ["Müzik","Hangisi yaylı bir çalgıdır?","Keman","Flüt","Trompet","Klarnet"],
- ["Müzik","Do-Re-Mi-Fa-Sol-La … notalarının sonraki harfi hangisidir?","Si","Do","Re","Fa"],
- ["Müzik","Hangisi vurmalı bir çalgıdır?","Davul","Ney","Kanun","Bağlama"],
  ["Müzik","“Ay Işığı Sonatı”nın bestecisi kimdir?","Beethoven","Mozart","Chopin","Haydn"],
  ["Müzik","“Kuğu Gölü” balesinin bestecisi kimdir?","Çaykovski","Mozart","Verdi","Ravel"],
  ["Müzik","Müzikte “forte” ne anlama gelir?","Güçlü, yüksek sesle","Hafif","Yavaş","Hızlanarak"],
- ["Müzik","“Sanat Güneşi” lakabıyla tanınan sanatçı kimdir?","Zeki Müren","Barış Manço","Neşet Ertaş","Müzeyyen Senar"],
  ["Müzik","Ney hangi türde bir çalgıdır?","Üflemeli","Yaylı","Vurmalı","Telli (mızraplı)"],
  ["Dil Bilgisi","Hangisi doğru yazılmıştır?","Her şey","Herşey","Her-şey","Hersey"],
  ["Dil Bilgisi","Hangisi doğru yazılmıştır?","Hiçbir","Hiç bir","Hiç-bir","Hiçbirr"],
  ["Dil Bilgisi","Hangisi doğru yazılmıştır?","Birçok","Bir çok","Bir-çok","Birçog"],
  ["Dil Bilgisi","Hangisi doğru yazılmıştır?","Yalnız","Yanlız","Yalnış","Yanlıs"],
  ["Dil Bilgisi","Hangisi doğru yazılmıştır?","Herkes","Herkez","Herkeş","Her kes"],
- ["Dil Bilgisi","“Zengin” kelimesinin zıt anlamlısı hangisidir?","Fakir","Cömert","Varlıklı","Gururlu"],
- ["Dil Bilgisi","“Ucuz” kelimesinin zıt anlamlısı hangisidir?","Pahalı","Bol","Sağlam","Değerli"],
  ["Dil Bilgisi","Türk alfabesinde kaç ünlü harf vardır?","8","7","9","10"],
- ["Uzay","Halkalarıyla ünlü gezegen hangisidir?","Satürn","Mars","Venüs","Merkür"],
  ["Uzay","Güneş’ten Dünya’ya ışık yaklaşık kaç dakikada ulaşır?","8","1","30","60"],
- ["Uzay","Güneş’in sınıfı nedir?","Yıldız","Gezegen","Uydu","Kuyruklu yıldız"],
- ["Uzay","Dünyanın bulunduğu galaksinin adı nedir?","Samanyolu","Andromeda","Üçgen Galaksi","Kara Delik"],
  ["Uzay","Plüton günümüzde hangi sınıfta kabul edilir?","Cüce gezegen","Gezegen","Yıldız","Uydu"],
  ["Uzay","Güneş Sistemi’nin en sıcak gezegeni hangisidir?","Venüs","Merkür","Mars","Jüpiter"],
  ["Uzay","İlk insanlı Ay’a iniş görevinin adı nedir?","Apollo 11","Apollo 13","Sputnik","Voyager"],
+ ["Coğrafya","Afrika’nın en uzun nehri hangisidir?","Nil","Kongo","Nijer","Zambezi"],
+ ["Coğrafya","Dünyanın en derin gölü hangisidir?","Baykal","Tanganika","Victoria","Superior"],
+ ["Coğrafya","Dünyanın yüz ölçümü en büyük gölü (iç denizi) hangisidir?","Hazar Denizi","Aral Gölü","Ölü Deniz","Baykal"],
+ ["Coğrafya","Amazon Nehri hangi okyanusa dökülür?","Atlas Okyanusu","Pasifik Okyanusu","Hint Okyanusu","Arktik Okyanusu"],
+ ["Coğrafya","Fırat ve Dicle birleştikten sonra hangi körfeze dökülür?","Basra Körfezi","Umman Körfezi","Akabe Körfezi","Aden Körfezi"],
+ ["Coğrafya","Afrika’nın en kalabalık ülkesi hangisidir?","Nijerya","Mısır","Etiyopya","Güney Afrika"],
+ ["Coğrafya","K2 Dağı hangi dağ silsilesinde yer alır?","Karakurum","Himalaya","Alpler","Hindukuş"],
+ ["Coğrafya","Alpler’in en yüksek zirvesi hangisidir?","Mont Blanc","Matterhorn","Zugspitze","Eiger"],
+ ["Coğrafya","Süveyş Kanalı hangi iki denizi birbirine bağlar?","Akdeniz ve Kızıldeniz","Karadeniz ve Akdeniz","Kızıldeniz ve Arap Denizi","Hazar ve Karadeniz"],
+ ["Coğrafya","Machu Picchu antik kenti hangi ülkededir?","Peru","Bolivya","Şili","Kolombiya"],
+ ["Coğrafya","Petra Antik Kenti hangi ülkededir?","Ürdün","Suriye","Mısır","Lübnan"],
+ ["Coğrafya","Angkor Wat tapınak kompleksi hangi ülkededir?","Kamboçya","Tayland","Vietnam","Myanmar"],
+ ["Coğrafya","Taj Mahal hangi şehirdedir?","Agra","Delhi","Mumbai","Jaipur"],
+ ["Coğrafya","Sagrada Família hangi şehirdedir?","Barselona","Madrid","Sevilla","Valensiya"],
+ ["Coğrafya","İsviçre’nin başkenti neresidir?","Bern","Zürih","Cenevre","Basel"],
+ ["Coğrafya","Yeni Zelanda’nın başkenti neresidir?","Wellington","Auckland","Christchurch","Hamilton"],
+ ["Coğrafya","Türkiye’nin ilk millî parkı hangisidir?","Yozgat Çamlığı","Gelibolu Yarımadası","Uludağ","Kuşcenneti"],
+ ["Coğrafya","Salda Gölü hangi ilimizdedir?","Burdur","Isparta","Denizli","Afyonkarahisar"],
+ ["Coğrafya","Hasankeyf hangi ilimizdedir?","Batman","Mardin","Siirt","Diyarbakır"],
+ ["Coğrafya","Ani Harabeleri hangi ilimizdedir?","Kars","Ardahan","Erzurum","Iğdır"],
+ ["Coğrafya","Aspendos Antik Tiyatrosu hangi ilimizdedir?","Antalya","Muğla","Mersin","Aydın"],
+ ["Coğrafya","Safranbolu evleriyle ünlü ilçe hangi ilimize bağlıdır?","Karabük","Bartın","Zonguldak","Bolu"],
+ ["Coğrafya","Dünyanın en kalabalık ülkesi şu an hangisidir?","Hindistan","Çin","ABD","Endonezya"],
+ ["Coğrafya","Kapadokya’daki Derinkuyu yeraltı şehri hangi ilimizdedir?","Nevşehir","Kayseri","Niğde","Aksaray"],
+ ["Tarih","İstanbul’un fethinde kullanılan dev topları döken usta kimdir?","Urban","Saruca Paşa","Ali Kuşçu","Zağanos Paşa"],
+ ["Tarih","Mohaç Meydan Muharebesi hangi padişah döneminde yapıldı?","Kanuni Sultan Süleyman","Yavuz Sultan Selim","Fatih Sultan Mehmet","II. Bayezid"],
+ ["Tarih","Preveze Deniz Savaşı’nı kazanan Osmanlı komutanı kimdir?","Barbaros Hayreddin Paşa","Turgut Reis","Piri Reis","Kemal Reis"],
+ ["Tarih","1513 tarihli ünlü dünya haritasını çizen Osmanlı denizcisi kimdir?","Piri Reis","Barbaros Hayreddin","Seydi Ali Reis","Turgut Reis"],
+ ["Tarih","Tanzimat Fermanı hangi padişah döneminde ilan edildi?","Abdülmecid","Abdülaziz","II. Abdülhamid","III. Selim"],
+ ["Tarih","Osmanlı’da ilk anayasa (Kanun-ı Esasî) hangi yıl ilan edildi?","1876","1839","1908","1856"],
+ ["Tarih","Mudanya Ateşkes Antlaşması hangi yıl imzalandı?","1922","1921","1923","1920"],
+ ["Tarih","Atatürk’e “Gazi” unvanını kazandıran savaş hangisidir?","Sakarya Meydan Muharebesi","Dumlupınar Meydan Muharebesi","Çanakkale Savaşı","Birinci İnönü Savaşı"],
+ ["Tarih","Konstantinopolis’i (İstanbul) kuran Roma imparatoru kimdir?","I. Konstantin","Justinianus","Augustus","Theodosius"],
+ ["Tarih","Antik Olimpiyat Oyunları hangi kentte yapılırdı?","Olympia","Atina","Sparta","Delfi"],
+ ["Tarih","Büyük İskender’in hocası olan filozof kimdir?","Aristoteles","Platon","Sokrates","Pythagoras"],
+ ["Tarih","Napolyon hayatının son yıllarını hangi adada sürgünde geçirdi?","Saint Helena","Elba","Korsika","Malta"],
+ ["Tarih","Rönesans hareketi hangi ülkede başlamıştır?","İtalya","Fransa","İngiltere","İspanya"],
+ ["Tarih","Sanayi Devrimi hangi ülkede başlamıştır?","İngiltere","Fransa","Almanya","ABD"],
+ ["Tarih","Hititlerin başkenti neresiydi?","Hattuşa","Gordion","Truva","Kültepe"],
+ ["Tarih","Mısır hiyerogliflerinin çözülmesini sağlayan taş hangisidir?","Rosetta Taşı","Hammurabi Steli","Behistun Yazıtı","Moab Taşı"],
+ ["Tarih","TBMM’nin ilk Meclis Başkanı kimdir?","Mustafa Kemal Atatürk","İsmet İnönü","Fevzi Çakmak","Kâzım Karabekir"],
+ ["Tarih","Türkiye’nin üçüncü Cumhurbaşkanı kimdir?","Celal Bayar","İsmet İnönü","Cemal Gürsel","Fahri Korutürk"],
+ ["Tarih","Dünyayı dolaşan ilk seferi başlatan kaşif kimdir?","Macellan","Kristof Kolomb","Vasco da Gama","James Cook"],
+ ["Tarih","Magna Carta hangi ülkede imzalanmıştır?","İngiltere","Fransa","İspanya","Almanya"],
+ ["Tarih","Kristof Kolomb seferini hangi krallığın desteğiyle yaptı?","İspanya","Portekiz","İngiltere","Fransa"],
+ ["Tarih","Türkiye’de çok partili hayata geçişin ilk genel seçimi hangi yıl yapıldı?","1946","1938","1950","1960"],
+ ["Bilim","Periyodik tabloda en hafif element hangisidir?","Hidrojen","Helyum","Lityum","Karbon"],
+ ["Bilim","pH ölçeğinde 7 değeri neyi ifade eder?","Nötr","Asit","Baz","Tuzlu"],
+ ["Bilim","Hangi baz yalnızca RNA’da bulunur, DNA’da bulunmaz?","Urasil","Adenin","Guanin","Sitozin"],
+ ["Bilim","Ozon tabakası atmosferin hangi katmanında yer alır?","Stratosfer","Troposfer","Mezosfer","Termosfer"],
+ ["Bilim","Radyoaktiviteyle ilgili çalışmalarıyla iki farklı alanda Nobel kazanan bilim insanı kimdir?","Marie Curie","Rosalind Franklin","Lise Meitner","Ada Lovelace"],
+ ["Bilim","Ohm hangi büyüklüğün birimidir?","Elektrik direnci","Gerilim","Akım","Güç"],
+ ["Bilim","Newton hangi büyüklüğün birimidir?","Kuvvet","Enerji","Güç","Basınç"],
+ ["Bilim","Hücrenin “enerji santrali” olarak anılan organeli hangisidir?","Mitokondri","Ribozom","Golgi aygıtı","Lizozom"],
+ ["Bilim","Bitkilere yeşil rengini veren pigment hangisidir?","Klorofil","Karoten","Ksantofil","Antosiyanin"],
+ ["Bilim","İnsan vücudundaki en sert doku hangisidir?","Diş minesi","Kemik","Tırnak","Saç"],
+ ["Bilim","Mutlak sıfır sıcaklığı yaklaşık kaç santigrat derecedir?","-273","-100","-373","-173"],
+ ["Bilim","Oda sıcaklığında sıvı hâlde bulunan metal hangisidir?","Cıva","Kurşun","Kalay","Çinko"],
+ ["Bilim","Ses hangi ortamda en hızlı yayılır?","Katı","Sıvı","Gaz","Boşluk"],
+ ["Bilim","Hangisi bir soy (asal) gazdır?","Neon","Oksijen","Azot","Hidrojen"],
+ ["Bilim","Gümüşün element sembolü hangisidir?","Ag","Au","Hg","Sn"],
+ ["Bilim","“K” sembolü hangi elemente aittir?","Potasyum","Kripton","Kalsiyum","Kobalt"],
+ ["Bilim","Hücreyi ilk kez mikroskopla gözlemleyen bilim insanı kimdir?","Robert Hooke","Louis Pasteur","Gregor Mendel","Charles Darwin"],
+ ["Bilim","Kalıtımın babası kabul edilen bilim insanı kimdir?","Gregor Mendel","Charles Darwin","Louis Pasteur","James Watson"],
+ ["Bilim","Çiçek aşısını geliştiren hekim kimdir?","Edward Jenner","Louis Pasteur","Alexander Fleming","Robert Koch"],
+ ["Bilim","Aşağıdakilerden hangisi mıknatısla çekilmez?","Alüminyum","Demir","Nikel","Kobalt"],
+ ["Bilim","Işık yılı neyin birimidir?","Uzaklık","Zaman","Hız","Parlaklık"],
+ ["Sanat & Edebiyat","“Saatleri Ayarlama Enstitüsü” romanının yazarı kimdir?","Ahmet Hamdi Tanpınar","Peyami Safa","Yusuf Atılgan","Oğuz Atay"],
+ ["Sanat & Edebiyat","“Aylak Adam” romanının yazarı kimdir?","Yusuf Atılgan","Oğuz Atay","Sait Faik","Orhan Kemal"],
+ ["Sanat & Edebiyat","“Çile” şiir kitabı kimin eseridir?","Necip Fazıl Kısakürek","Cahit Sıtkı Tarancı","Ahmet Haşim","Orhan Veli Kanık"],
+ ["Sanat & Edebiyat","Garip akımının öncülerinden olan şair kimdir?","Orhan Veli Kanık","Nâzım Hikmet","Cemal Süreya","Ahmet Arif"],
+ ["Sanat & Edebiyat","“Vatan yahut Silistre” oyununun yazarı kimdir?","Namık Kemal","Şinasi","Tevfik Fikret","Ziya Paşa"],
+ ["Sanat & Edebiyat","“Mai ve Siyah” romanının yazarı kimdir?","Halit Ziya Uşaklıgil","Namık Kemal","Recaizade Mahmut Ekrem","Ahmet Mithat"],
+ ["Sanat & Edebiyat","“1984” romanının yazarı kimdir?","George Orwell","Aldous Huxley","Ray Bradbury","Franz Kafka"],
+ ["Sanat & Edebiyat","“Simyacı” romanının yazarı kimdir?","Paulo Coelho","Gabriel García Márquez","Isabel Allende","Umberto Eco"],
+ ["Sanat & Edebiyat","“Yüzyıllık Yalnızlık” romanının yazarı kimdir?","Gabriel García Márquez","Paulo Coelho","Jorge Luis Borges","Pablo Neruda"],
+ ["Sanat & Edebiyat","“Dönüşüm” öyküsünde Gregor Samsa neye dönüşür?","Dev bir böceğe","Bir kurda","Bir kuşa","Bir fareye"],
+ ["Sanat & Edebiyat","“Savaş ve Barış” romanının yazarı kimdir?","Tolstoy","Dostoyevski","Çehov","Gorki"],
+ ["Sanat & Edebiyat","Kübizm akımının öncülerinden olan ressam kimdir?","Pablo Picasso","Claude Monet","Salvador Dalí","Edgar Degas"],
+ ["Sanat & Edebiyat","Eriyen saatleriyle tanınan “Belleğin Azmi” tablosu kimindir?","Salvador Dalí","René Magritte","Joan Miró","Max Ernst"],
+ ["Sanat & Edebiyat","Empresyonizm (izlenimcilik) akımının öncülerinden olan ressam kimdir?","Claude Monet","Pablo Picasso","Rembrandt","Francisco Goya"],
+ ["Sanat & Edebiyat","“Düşünen Adam” heykelinin sanatçısı kimdir?","Auguste Rodin","Michelangelo","Constantin Brancusi","Alberto Giacometti"],
+ ["Sanat & Edebiyat","“Kaplumbağa Terbiyecisi” tablosunun ressamı kimdir?","Osman Hamdi Bey","Şeker Ahmet Paşa","Abidin Dino","Fikret Mualla"],
+ ["Sanat & Edebiyat","“Boléro” eserinin bestecisi kimdir?","Maurice Ravel","Claude Debussy","Erik Satie","Georges Bizet"],
+ ["Sanat & Edebiyat","“Figaro’nun Düğünü” operasının bestecisi kimdir?","Mozart","Rossini","Verdi","Puccini"],
+ ["Sanat & Edebiyat","“Aida” operasının bestecisi kimdir?","Verdi","Puccini","Rossini","Donizetti"],
+ ["Sanat & Edebiyat","“Beyaz Diş” romanının yazarı kimdir?","Jack London","Mark Twain","Ernest Hemingway","Herman Melville"],
+ ["Sanat & Edebiyat","“Yüzüklerin Efendisi” serisinin yazarı kimdir?","J. R. R. Tolkien","C. S. Lewis","George R. R. Martin","Terry Pratchett"],
+ ["Sanat & Edebiyat","Sherlock Holmes’un yaratıcısı kimdir?","Arthur Conan Doyle","Agatha Christie","Edgar Allan Poe","Charles Dickens"],
+ ["Spor","NBA ana sezon tarihinde en çok sayı atan oyuncu kimdir?","LeBron James","Kareem Abdul-Jabbar","Michael Jordan","Kobe Bryant"],
+ ["Spor","Roland Garros hangi zeminde oynanır?","Kırmızı toprak","Çim","Sert zemin","Halı"],
+ ["Spor","En çok Dünya Kupası kazanan ülke hangisidir?","Brezilya","Almanya","İtalya","Arjantin"],
+ ["Spor","2010 FIFA Dünya Kupası’nı hangi ülke kazandı?","İspanya","Hollanda","Almanya","Uruguay"],
+ ["Spor","2014 FIFA Dünya Kupası’nı hangi ülke kazandı?","Almanya","Arjantin","Brezilya","Hollanda"],
+ ["Spor","UEFA Şampiyonlar Ligi’ni en çok kazanan kulüp hangisidir?","Real Madrid","Milan","Bayern Münih","Liverpool"],
+ ["Spor","Süper Lig tarihinde en çok şampiyonluğu olan kulüp hangisidir?","Galatasaray","Fenerbahçe","Beşiktaş","Trabzonspor"],
+ ["Spor","Golfte “birdie” ne demektir?","Par’dan bir vuruş az","Par’dan bir vuruş fazla","Tek vuruşta delik","Par ile aynı vuruş"],
+ ["Spor","Bir beyzbol takımı savunmada sahada kaç oyuncuyla yer alır?","9","7","10","11"],
+ ["Spor","1896’daki ilk modern Olimpiyat Oyunları hangi şehirde yapıldı?","Atina","Paris","Londra","Roma"],
+ ["Spor","2024 Yaz Olimpiyat Oyunları hangi şehirde yapıldı?","Paris","Los Angeles","Tokyo","Londra"],
+ ["Spor","Türk kadın voleybol milli takımının lakabı nedir?","Filenin Sultanları","Filenin Efeleri","Kızıl Yıldızlar","Altın Kızlar"],
+ ["Spor","Türk A Milli Basketbol Takımı’nın lakabı nedir?","12 Dev Adam","Kartallar","Bozkurtlar","Ay-Yıldızlılar"],
+ ["Spor","100 metre dünya rekorunun (9,58) sahibi atlet kimdir?","Usain Bolt","Tyson Gay","Yohan Blake","Asafa Powell"],
+ ["Spor","1997’de Deep Blue bilgisayarına yenilen satranç şampiyonu kimdir?","Garry Kasparov","Anatoly Karpov","Bobby Fischer","Magnus Carlsen"],
+ ["Spor","Erkekler tenisinde en çok Grand Slam kazanan oyuncu (2024) kimdir?","Novak Djokovic","Rafael Nadal","Roger Federer","Pete Sampras"],
+ ["Spor","Euro 2024’ü hangi ülke kazandı?","İspanya","İngiltere","Fransa","Almanya"],
+ ["Yemek","Feta peyniri hangi ülkenin coğrafi işaretli ürünüdür?","Yunanistan","İtalya","Fransa","Bulgaristan"],
+ ["Yemek","Kimchi hangi ülkenin mutfağına aittir?","Güney Kore","Çin","Japonya","Tayland"],
+ ["Yemek","Pad Thai hangi ülkenin mutfağına aittir?","Tayland","Vietnam","Endonezya","Malezya"],
+ ["Yemek","Köriye sarı rengini veren baharat hangisidir?","Zerdeçal","Safran","Kimyon","Kekik"],
+ ["Yemek","“Meyvelerin kralı” olarak anılan, keskin kokulu meyve hangisidir?","Durian","Mango","Ananas","Papaya"],
+ ["Yemek","Türkiye’de en çok fındık üretilen ilimiz hangisidir?","Ordu","Giresun","Trabzon","Samsun"],
+ ["Yemek","Türkiye’de en çok kayısı üretilen ilimiz hangisidir?","Malatya","Elazığ","Isparta","Mersin"],
+ ["Yemek","Cağ kebabı hangi ilimizle özdeşleşmiştir?","Erzurum","Kars","Sivas","Erzincan"],
+ ["Yemek","Akçaabat köftesi hangi ilimizle özdeşleşmiştir?","Trabzon","Rize","Giresun","Ordu"],
+ ["Yemek","Tire köftesi hangi ilimizle özdeşleşmiştir?","İzmir","Manisa","Aydın","Denizli"],
+ ["Yemek","Fermente çaydan yapılan, hafif köpüklü içecek hangisidir?","Kombucha","Kefir","Boza","Şalgam"],
+ ["Yemek","Vanilya hangi bitki ailesinden gelir?","Orkide","Palmiye","Baklagil","Çam"],
+ ["Teknoloji","HTTP’deki “T” harfi neyi ifade eder?","Transfer","Text","Terminal","Technology"],
+ ["Teknoloji","Linux çekirdeğini geliştiren kişi kimdir?","Linus Torvalds","Bill Gates","Steve Jobs","Dennis Ritchie"],
+ ["Teknoloji","Apple’ı Steve Jobs ile birlikte kuran mühendis kimdir?","Steve Wozniak","Bill Gates","Tim Cook","Elon Musk"],
+ ["Teknoloji","Google’ın kurucuları kimlerdir?","Larry Page ve Sergey Brin","Jack Dorsey ve Evan Williams","Mark Zuckerberg ve Eduardo Saverin","Jeff Bezos ve Paul Allen"],
+ ["Teknoloji","“Bit” sözcüğü neyin kısaltmasıdır?","Binary Digit","Basic Input Technology","Binary Data Item","Byte Integer"],
+ ["Teknoloji","Bitcoin’in yaratıcısı olarak bilinen takma ad hangisidir?","Satoshi Nakamoto","Vitalik Buterin","Hal Finney","Nick Szabo"],
+ ["Teknoloji","Makinelerin düşünüp düşünemeyeceğini sınayan “Turing testi” hangi bilim insanının adını taşır?","Alan Turing","John von Neumann","Alan Kay","Claude Shannon"],
+ ["Teknoloji","Instagram’ı 2012’de satın alan şirket hangisidir?","Facebook (Meta)","Google","Twitter","Snap"],
+ ["Teknoloji","YouTube’u 2006’da satın alan şirket hangisidir?","Google","Microsoft","Apple","Yahoo"],
+ ["Teknoloji","Türkiye’nin 1961’de üretilen ilk yerli otomobili hangisidir?","Devrim","Anadol","Murat","Tofaş"],
+ ["Hayvanlar","Koalaların temel besini nedir?","Okaliptüs yaprağı","Bambu","Meyve","Böcek"],
+ ["Hayvanlar","Dalışta en yüksek hıza ulaşan kuş hangisidir?","Gökdoğan","Kartal","Albatros","Atmaca"],
+ ["Hayvanlar","Ahtapotun kanı hangi renktedir?","Mavi","Kırmızı","Yeşil","Mor"],
+ ["Hayvanlar","Geriye doğru uçabilen tek kuş hangisidir?","Sinekkuşu","Kırlangıç","Serçe","Güvercin"],
+ ["Hayvanlar","Yeryüzünde tür sayısı en fazla olan hayvan grubu hangisidir?","Böcekler","Kuşlar","Balıklar","Memeliler"],
+ ["Hayvanlar","Kara hayvanları arasında en uzun yaşayan hangisidir?","Dev kaplumbağa","Fil","Papağan","Timsah"],
+ ["Hayvanlar","Kangal köpeği hangi ilimizle özdeşleşmiştir?","Sivas","Kayseri","Yozgat","Tokat"],
+ ["Hayvanlar","Van kedisinin en bilinen özelliği nedir?","Gözlerinin farklı renkte olabilmesi","Çok küçük olması","Kuyruğunun olmaması","Tüysüz olması"],
+ ["Hayvanlar","Köpekbalıklarının iskeleti neyden oluşur?","Kıkırdak","Kemik","Kitin","Kalsiyum kabuk"],
+ ["Vücut & Sağlık","Kalbe kan taşıyan damarlara ne ad verilir?","Toplardamar","Atardamar","Kılcal damar","Lenf damarı"],
+ ["Vücut & Sağlık","İnsan vücudunda kütlece en çok bulunan element hangisidir?","Oksijen","Karbon","Hidrojen","Azot"],
+ ["Vücut & Sağlık","Beynin hangi bölümü dengeyi ve hareket koordinasyonunu sağlar?","Beyincik","Beyin sapı","Hipotalamus","Talamus"],
+ ["Vücut & Sağlık","Büyüme hormonunu salgılayan bez hangisidir?","Hipofiz","Tiroit","Böbreküstü bezi","Pankreas"],
+ ["Vücut & Sağlık","İnsanda kaç çift kaburga kemiği bulunur?","12","10","14","8"],
+ ["Vücut & Sağlık","İnsan vücudunun en büyük iç organı hangisidir?","Karaciğer","Akciğer","Böbrek","Mide"],
+ ["Vücut & Sağlık","Gözde ışığı algılayan tabaka hangisidir?","Retina","İris","Kornea","Göz merceği"],
+ ["Vücut & Sağlık","İnsan vücudundaki en küçük kemik hangisidir?","Üzengi kemiği","Çekiç kemiği","Örs kemiği","Parmak ucu kemiği"],
+ ["Vücut & Sağlık","Kanın pıhtılaşmasında rol oynayan vitamin hangisidir?","K vitamini","C vitamini","D vitamini","B12 vitamini"],
+ ["Uzay","Satürn’ün en büyük uydusu hangisidir?","Titan","Europa","Triton","Ay"],
+ ["Uzay","Jüpiter’deki dev fırtınanın adı nedir?","Büyük Kırmızı Leke","Büyük Karanlık Leke","Halka Fırtınası","Altıgen Fırtına"],
+ ["Uzay","Güneş Sistemi’nin bilinen en yüksek yanardağı hangisidir?","Olympus Mons","Mauna Kea","Etna","Krakatau"],
+ ["Uzay","İlk yapay uydu Sputnik 1’i hangi ülke fırlattı?","SSCB","ABD","Çin","Almanya"],
+ ["Uzay","Halley Kuyruklu Yıldızı yaklaşık kaç yılda bir görülür?","76","50","100","33"],
+ ["Uzay","Türkiye’nin ilk astronotu kimdir?","Alper Gezeravcı","Tuva Atasever","Feza Gürsey","Cahit Arf"],
+ ["Uzay","Güneş tutulması sırasında hangi gök cismi Dünya ile Güneş’in arasına girer?","Ay","Venüs","Mars","Merkür"],
 ];
 
 // yakin: [soru, cevap, birim, yılMı]
@@ -766,7 +765,6 @@ const YAKIN = [
  ['Türk alfabesinde kaç harf var?',29,'harf'],
  ['Yetişkin insan vücudunda kaç kemik var?',206,'kemik'],
  ['Standart bir piyanoda kaç tuş var?',88,'tuş'],
- ['Bir günde kaç dakika var?',1440,'dakika'],
  ['İstanbul’un ilk Boğaz köprüsü hangi yıl açıldı?',1973,'yılı',1],
  ['Eyfel Kulesi hangi yıl açıldı?',1889,'yılı',1],
  ['İlk modern Olimpiyatlar hangi yıl yapıldı?',1896,'yılı',1],
@@ -792,9 +790,7 @@ const YAKIN = [
  ['Okey takımında sahte okeyler dahil kaç taş var?',106,'taş'],
  ['Dartta tek okla alınabilecek en yüksek puan?',60,'puan'],
  ['Tavlada her oyuncunun kaç pulu var?',15,'pul'],
- ['Satranç tahtasında kaç küçük kare var?',64,'kare'],
  ['Satranç başlarken tahtada kaç taş olur?',32,'taş'],
- ['Jokersiz bir iskambil destesinde kaç kart var?',52,'kart'],
  ['Bowlingde bir oyunda en yüksek skor kaç?',300,'puan'],
  ['Su, deniz seviyesinde kaç Fahrenhayt’ta kaynar?',212,'°F'],
  ['Yetişkinde yirmilikler dahil kaç diş olur?',32,'diş'],
@@ -802,30 +798,24 @@ const YAKIN = [
  ['365 günlük bir yılda kaç saat var?',8760,'saat'],
  ['Bir küpün kaç ayrıtı (kenarı) vardır?',12,'ayrıt'],
  ['Bir kara mili yaklaşık kaç metredir?',1609,'metre'],
- ['Türkiye’de kaç il var?',81,'il'],
  ['Muğla’nın plaka kodu kaç?',48,'plaka'],
  ['Eskişehir’in plaka kodu kaç?',26,'plaka'],
  ['Samsun’un plaka kodu kaç?',55,'plaka'],
  ['Diyarbakır’ın plaka kodu kaç?',21,'plaka'],
  ['Erzurum’un plaka kodu kaç?',25,'plaka'],
  ['Birinci Dünya Savaşı hangi yıl başladı?',1914,'yılı',1],
- ['İkinci Dünya Savaşı hangi yıl sona erdi?',1945,'yılı',1],
  ['Wright kardeşler ilk motorlu uçuşu hangi yıl yaptı?',1903,'yılı',1],
  ['ABD Bağımsızlık Bildirgesi hangi yıl ilan edildi?',1776,'yılı',1],
  ['Sakarya Meydan Muharebesi hangi yıl yapıldı?',1921,'yılı',1],
  ['Lozan Antlaşması hangi yıl imzalandı?',1923,'yılı',1],
  ['İlk FIFA Dünya Kupası hangi yıl yapıldı?',1930,'yılı',1],
  ['Türkiye’de kadınlara milletvekili seçme ve seçilme hakkı hangi yıl verildi?',1934,'yılı',1],
- ['Bir saatte kaç saniye var?',3600,'saniye'],
- ['Bir haftada kaç saat var?',168,'saat'],
  ['Bir piyanoda kaç siyah tuş var?',36,'tuş'],
  ['Periyodik tabloda kaç element vardır?',118,'element'],
  ['Altının atom numarası kaçtır?',79,'no'],
  ['Demirin atom numarası kaçtır?',26,'no'],
- ['Bir örümceğin kaç bacağı vardır?',8,'bacak'],
  ['İstanbul’un kaç ilçesi var?',39,'ilçe'],
  ['Su kaç Fahrenhayt derecede donar?',32,'°F'],
- ['Satrançta her oyuncunun kaç piyonu vardır?',8,'piyon'],
  ['Tavla tahtasında toplam kaç üçgen (kapı) vardır?',24,'üçgen'],
  ['İzmir’in plaka kodu kaç?',35,'plaka'],
  ['Bursa’nın plaka kodu kaç?',16,'plaka'],
@@ -868,23 +858,15 @@ const YAKIN = [
  ["Dünyanın ekvator çevresi yaklaşık kaç kilometre?",40075,"km"],
  ["Dünya ile Güneş arası ortalama kaç milyon kilometre?",150,"milyon km"],
  ["Işık boşlukta saniyede yaklaşık kaç kilometre gider?",299792,"km"],
- ["Bir yılda kaç hafta var?",52,"hafta"],
  ["Bir günde kaç saniye var?",86400,"saniye"],
- ["Artık yıl kaç gün çeker?",366,"gün"],
- ["Bir futbol maçı normal süresi kaç dakika?",90,"dakika"],
  ["FIBA kurallarına göre bir basketbol maçı kaç dakikadır?",40,"dakika"],
  ["Golf sahasında standart kaç delik vardır?",18,"delik"],
  ["Atletizm stadyumu koşu pisti bir tur kaç metredir?",400,"metre"],
  ["Bir zarın tüm yüzlerindeki noktaların toplamı kaçtır?",21,"nokta"],
  ["Bir piyanoda kaç beyaz tuş var?",52,"tuş"],
- ["Klasik bir gitarda kaç tel vardır?",6,"tel"],
- ["Gökkuşağında kaç renk sayılır?",7,"renk"],
  ["Süt dişleri kaç tanedir?",20,"diş"],
  ["Bir gros kaç adettir?",144,"adet"],
- ["Bir deste kaç adettir?",10,"adet"],
  ["Dart tahtasında kaç numaralı bölge vardır?",20,"bölge"],
- ["Ankara’nın plaka kodu kaç?",6,"plaka"],
- ["İstanbul’un plaka kodu kaç?",34,"plaka"],
  ["Antalya’nın plaka kodu kaç?",7,"plaka"],
  ["Adana’nın plaka kodu kaç?",1,"plaka"],
  ["Kayseri’nin plaka kodu kaç?",38,"plaka"],
@@ -899,6 +881,36 @@ const YAKIN = [
  ["Malatya’nın plaka kodu kaç?",44,"plaka"],
  ["Şanlıurfa’nın plaka kodu kaç?",63,"plaka"],
  ["Mardin’in plaka kodu kaç?",47,"plaka"],
+ ["Dünya nüfusu yaklaşık kaç milyar kişidir?",8,"milyar"],
+ ["Türkiye’nin nüfusu yaklaşık kaç milyondur?",85,"milyon"],
+ ["K2 Dağı kaç metre yüksekliğindedir?",8611,"metre"],
+ ["Eyfel Kulesi (antenle birlikte) yaklaşık kaç metre yüksekliğindedir?",330,"metre"],
+ ["FIBA kurallarına göre bir basketbol sahasının uzunluğu kaç metredir?",28,"metre"],
+ ["Dünya yüzeyinin yaklaşık yüzde kaçı sularla kaplıdır?",71,"yüzde"],
+ ["Yetişkin bir insanda yaklaşık kaç litre kan bulunur?",5,"litre"],
+ ["Türkiye’nin yüz ölçümü yaklaşık kaç bin km²’dir?",784,"bin km²"],
+ ["Birleşmiş Milletler’in kaç üye devleti vardır?",193,"ülke"],
+ ["İlk Kış Olimpiyat Oyunları hangi yıl yapıldı?",1924,"yılı",1],
+ ["Rubik Küpü hangi yıl icat edildi?",1974,"yılı",1],
+ ["Nobel Ödülleri ilk kez hangi yıl verildi?",1901,"yılı",1],
+ ["Aziz Sancar hangi yıl Nobel Kimya Ödülü’nü aldı?",2015,"yılı",1],
+ ["Orhan Pamuk hangi yıl Nobel Edebiyat Ödülü’nü aldı?",2006,"yılı",1],
+ ["Euro banknotları hangi yıl dolaşıma girdi?",2002,"yılı",1],
+ ["Türkiye’de ilk çok partili genel seçim hangi yıl yapıldı?",1946,"yılı",1],
+ ["Montrö Boğazlar Sözleşmesi hangi yıl imzalandı?",1936,"yılı",1],
+ ["Yeni Türk Lirası hangi yıl dolaşıma girdi?",2005,"yılı",1],
+ ["Rusya’da Ekim Devrimi hangi yıl oldu?",1917,"yılı",1],
+ ["Birinci Dünya Savaşı hangi yıl sona erdi?",1918,"yılı",1],
+ ["Magna Carta hangi yıl imzalandı?",1215,"yılı",1],
+ ["Osmanlı Devleti’nin kuruluşu geleneksel olarak hangi yıla tarihlenir?",1299,"yılı",1],
+ ["Yavuz Sultan Selim, Ridaniye Savaşı ile Mısır’ı hangi yıl fethetti?",1517,"yılı",1],
+ ["Mohaç Meydan Muharebesi hangi yıl yapıldı?",1526,"yılı",1],
+ ["Preveze Deniz Savaşı hangi yıl yapıldı?",1538,"yılı",1],
+ ["Türkiye ilk kez hangi yıl Dünya Kupası finallerinde yer aldı?",1954,"yılı",1],
+ ["Galatasaray hangi yıl UEFA Kupası’nı kazandı?",2000,"yılı",1],
+ ["Hubble Uzay Teleskobu hangi yıl fırlatıldı?",1990,"yılı",1],
+ ["Sputnik 1 hangi yıl fırlatıldı?",1957,"yılı",1],
+ ["Yuri Gagarin hangi yıl uzaya çıktı?",1961,"yılı",1],
 ];
 
 // ping: sadece cevabı tartışmasız, kapalı listeli kategoriler. Her liste "|" ile ayrılır, "=" ile yazılanlar aynı cevabın diğer yazılışlarıdır.
@@ -1072,29 +1084,19 @@ const SAHNE = [
 // dy: [kategori, ifade, doğru(1)/yanlış(0), kısa not]
 const DY = [
  ["Bilim","Işık, sesten daha hızlı yayılır.",1,"Işık yaklaşık 300.000 km/sn, ses havada yaklaşık 340 m/sn."],
- ["Bilim","Güneş bir gezegendir.",0,"Güneş bir yıldızdır."],
- ["Bilim","Su, deniz seviyesinde 100 °C’de kaynar.",1,""],
- ["Bilim","Ses, boşlukta da yayılır.",0,"Ses yayılmak için madde (hava, su, katı) ister."],
  ["Bilim","Elmas, karbon atomlarından oluşur.",1,"Kurşun kalemin ucundaki grafit de karbondur."],
  ["Bilim","Altının element sembolü Ag’dir.",0,"Altın Au, gümüş Ag’dir."],
- ["Bilim","Dünya, Güneş’in etrafında döner.",1,""],
- ["Bilim","Ay’ın kendi ışığı vardır.",0,"Ay, Güneş ışığını yansıtır."],
  ["Bilim","Mars’a “Mavi Gezegen” denir.",0,"Mavi Gezegen Dünya, Mars ise Kızıl Gezegen."],
- ["Bilim","Bitkiler fotosentezde oksijen üretir.",1,""],
  ["Bilim","Mantarlar bitki grubundadır.",0,"Mantarlar ayrı bir canlı âlemidir."],
  ["Bilim","Yıldırımda gök gürültüsü, şimşekten önce duyulur.",0,"Işık sesten hızlı olduğu için şimşek önce görülür."],
- ["Bilim","Su, hidrojen ve oksijen atomlarından oluşur.",1,"H₂O"],
- ["Bilim","Isınan hava yükselir.",1,""],
  ["Bilim","Ses, havada sudan daha hızlı yayılır.",0,"Ses suda havadan yaklaşık 4 kat hızlı yayılır."],
  ["Bilim","Mevsimler, Dünya’nın Güneş’e yaklaşıp uzaklaşmasından oluşur.",0,"Mevsimleri Dünya ekseninin eğikliği oluşturur."],
  ["Bilim","Işık yılı bir zaman birimidir.",0,"Işık yılı bir uzaklık birimidir."],
  ["Bilim","Venüs, Güneş Sistemi’nin en sıcak gezegenidir.",1,"Güneş’e en yakın olan Merkür değil, Venüs."],
  ["Bilim","Halkası olan tek gezegen Satürn’dür.",0,"Jüpiter, Uranüs ve Neptün’ün de halkaları var."],
  ["Bilim","Gökkuşağı, ışığın su damlalarında kırılmasıyla oluşur.",1,""],
- ["Bilim","Ay, Dünya’nın doğal uydusudur.",1,""],
  ["Bilim","Havadaki en bol gaz oksijendir.",0,"En bol gaz azottur (yaklaşık %78)."],
  ["Bilim","Mıknatısın aynı kutupları birbirini çeker.",0,"Aynı kutuplar iter, zıt kutuplar çeker."],
- ["Vücut & Sağlık","Kalp bir kastır.",1,""],
  ["Vücut & Sağlık","İnsan beyninin sadece %10’u kullanılır.",0,"Bu bir efsane; beynin tamamı kullanılır."],
  ["Vücut & Sağlık","Parmak izi her insanda farklıdır.",1,""],
  ["Vücut & Sağlık","Antibiyotikler virüslere karşı etkilidir.",0,"Antibiyotikler bakterilere etkilidir, virüslere değil."],
@@ -1102,21 +1104,12 @@ const DY = [
  ["Vücut & Sağlık","D vitamini, güneş ışığıyla deride üretilir.",1,""],
  ["Vücut & Sağlık","Karaciğer, vücudun en büyük iç organıdır.",1,""],
  ["Vücut & Sağlık","Kan grubu 0 Rh− “evrensel verici” olarak bilinir.",1,""],
- ["Vücut & Sağlık","Sinir hücrelerine “nöron” denir.",1,""],
  ["Vücut & Sağlık","Diş minesi, vücudun en sert dokusudur.",1,""],
  ["Vücut & Sağlık","Yeni doğan bebeklerde yetişkinlerden daha az kemik bulunur.",0,"Bebeklerde yaklaşık 300 kemik vardır; büyürken kaynaşır."],
  ["Vücut & Sağlık","İnsanın yaklaşık yarısından fazlası sudur.",1,""],
- ["Vücut & Sağlık","Böbrekler kanı süzer.",1,""],
  ["Vücut & Sağlık","Gözün retinası ışığı sinir sinyaline çevirir.",1,""],
  ["Vücut & Sağlık","Akyuvarlar vücutta oksijen taşır.",0,"Oksijeni alyuvarlar taşır; akyuvarlar savunma yapar."],
- ["Vücut & Sağlık","İnsan kalbi dört odacıklıdır.",1,""],
- ["Coğrafya","Türkiye’nin başkenti İstanbul’dur.",0,"Başkent Ankara."],
- ["Coğrafya","Sahra Çölü Afrika’dadır.",1,""],
  ["Coğrafya","Avustralya’nın başkenti Sidney’dir.",0,"Başkent Canberra."],
- ["Coğrafya","Amazon Nehri Güney Amerika’dadır.",1,""],
- ["Coğrafya","Everest Dağı Himalayalar’dadır.",1,""],
- ["Coğrafya","Japonya bir adalar ülkesidir.",1,""],
- ["Coğrafya","Kuzey Kutbu’nda penguen yaşar.",0,"Penguenler Güney Yarımküre’de yaşar."],
  ["Coğrafya","Ağrı Dağı, Türkiye’nin en yüksek dağıdır.",1,""],
  ["Coğrafya","Van Gölü tatlı sulu bir göldür.",0,"Van Gölü sodalı (tuzlu) bir göldür."],
  ["Coğrafya","Meksika, Güney Amerika kıtasındadır.",0,"Meksika Kuzey Amerika’dadır."],
@@ -1130,21 +1123,15 @@ const DY = [
  ["Coğrafya","Süveyş Kanalı, Akdeniz ile Kızıldeniz’i bağlar.",1,""],
  ["Coğrafya","Konya, İç Anadolu Bölgesi’ndedir.",1,""],
  ["Coğrafya","Madagaskar bir adadır.",1,""],
- ["Coğrafya","Mısır’ın başkenti Kahire’dir.",1,""],
  ["Coğrafya","Efes Antik Kenti Antalya’dadır.",0,"Efes, İzmir’in Selçuk ilçesindedir."],
  ["Coğrafya","Troya (Truva) antik kenti Çanakkale’dedir.",1,""],
- ["Coğrafya","İtalya’nın şekli çizmeye benzer.",1,""],
  ["Tarih","İstanbul 1453’te fethedildi.",1,""],
  ["Tarih","Türkiye Cumhuriyeti 1923’te ilan edildi.",1,""],
- ["Tarih","Atatürk, Türkiye Cumhuriyeti’nin ilk cumhurbaşkanıdır.",1,""],
- ["Tarih","Roma İmparatorluğu’nun başkenti Atina’ydı.",0,"Başkent Roma’ydı."],
- ["Tarih","Piramitler Antik Mısır’da yapıldı.",1,""],
  ["Tarih","Kolomb, Amerika kıtasına 1492’de ulaştı.",1,""],
  ["Tarih","İlk modern Olimpiyat Oyunları Paris’te yapıldı.",0,"1896’da Atina’da yapıldı."],
  ["Tarih","İkinci Dünya Savaşı 1945’te sona erdi.",1,""],
  ["Tarih","Süleymaniye Camii’ni Mimar Sinan yaptı.",1,""],
  ["Tarih","Berlin Duvarı 1961’de yıkıldı.",0,"1961’de inşa edildi, 1989’da yıkıldı."],
- ["Tarih","Büyük İskender Makedonyalıdır.",1,""],
  ["Tarih","Piramitler Roma döneminde yapıldı.",0,"Piramitler Roma’dan binlerce yıl önce yapıldı."],
  ["Tarih","Harf Devrimi 1928’de yapıldı.",1,""],
  ["Tarih","Alparslan, Malazgirt’te Bizans ordusunu yendi.",1,""],
@@ -1152,99 +1139,54 @@ const DY = [
  ["Tarih","Birinci Dünya Savaşı 1939’da başladı.",0,"1914’te başladı; 1939 İkinci Dünya Savaşı’nın başlangıcı."],
  ["Tarih","TBMM 23 Nisan 1920’de açıldı.",1,""],
  ["Tarih","Osmanlı’nın ilk Anayasası (Kanûn-ı Esâsî) 1876’da ilan edildi.",1,""],
- ["Tarih","İstanbul’un eski adı “Konstantinopolis” idi.",1,""],
  ["Tarih","Çanakkale Savaşları’nı Osmanlı kazandı.",1,""],
  ["Tarih","Fransız Devrimi 1914’te başladı.",0,"1789’da başladı."],
  ["Tarih","Efes Antik Kenti’ni Mimar Sinan inşa etti.",0,"Efes antik çağdan kalma bir kenttir; Sinan 16. yüzyılda yaşadı."],
- ["Hayvanlar","Yarasa bir kuştur.",0,"Yarasa bir memelidir; uçabilen tek memeli grubudur."],
- ["Hayvanlar","Yunus bir memelidir.",1,""],
  ["Hayvanlar","Köpekbalığı bir balıktır.",1,""],
  ["Hayvanlar","Ahtapotun üç kalbi vardır.",1,""],
- ["Hayvanlar","Devekuşu uçabilir.",0,"Devekuşu uçamaz ama çok hızlı koşar."],
- ["Hayvanlar","Balinalar balıktır.",0,"Balinalar memelidir."],
- ["Hayvanlar","Örümceğin altı bacağı vardır.",0,"Örümceğin sekiz bacağı vardır."],
- ["Hayvanlar","Böceklerin altı bacağı vardır.",1,""],
  ["Hayvanlar","Penguenler Kuzey Kutbu’nda yaşar.",0,"Penguenler Güney Yarımküre’de yaşar."],
- ["Hayvanlar","Zürafa, kara hayvanlarının en uzun boylusudur.",1,""],
  ["Hayvanlar","Kurbağa bir sürüngendir.",0,"Kurbağa iki yaşamlı (amfibi) bir hayvandır."],
- ["Hayvanlar","Yılanlar sürüngendir.",1,""],
  ["Hayvanlar","Deve hörgücünde su depolar.",0,"Hörgüçte yağ depolanır."],
- ["Hayvanlar","Fil, kara hayvanlarının en büyüğüdür.",1,""],
- ["Hayvanlar","Mavi balina, dünyanın en büyük hayvanıdır.",1,""],
- ["Hayvanlar","Bütün kuşlar uçabilir.",0,"Devekuşu ve penguen uçamaz."],
  ["Hayvanlar","Ornitorenk memeli olduğu hâlde yumurtlar.",1,""],
  ["Hayvanlar","Örümcek bir böcektir.",0,"Örümcekler böcek değil, araknidlerdir; sekiz bacakları vardır."],
- ["Hayvanlar","Timsah bir sürüngendir.",1,""],
- ["Hayvanlar","Kelebekler tırtıl evresinden geçer.",1,""],
- ["Hayvanlar","Çita, en hızlı kara hayvanıdır.",1,""],
  ["Hayvanlar","Japon balığının hafızası sadece 3 saniyedir.",0,"Japon balıkları haftalarca, hatta aylarca hatırlayabilir."],
  ["Yemek","Baklava yufkayla yapılır.",1,""],
- ["Yemek","Humus nohuttan yapılır.",1,""],
- ["Yemek","Paella İtalyan yemeğidir.",0,"Paella İspanyol mutfağındandır."],
  ["Yemek","Safran, dünyanın en pahalı baharatlarındandır.",1,""],
- ["Yemek","Pizza Fransa’da icat edildi.",0,"Pizza İtalya’nın Napoli şehriyle anılır."],
  ["Yemek","Kahve çekirdeği aslında bir meyvenin çekirdeğidir.",1,""],
  ["Yemek","Muz bir ağaçta büyür.",0,"Muz bitkisi otsu bir bitkidir, ağaç değildir."],
  ["Yemek","Kuşkonmaz bir meyvedir.",0,"Kuşkonmaz bir sebzedir."],
  ["Yemek","Fıstık, botanik olarak bir baklagildir.",1,""],
  ["Yemek","Patates Güney Amerika kökenlidir.",1,""],
  ["Yemek","Tarçın, bir ağacın kabuğundan elde edilir.",1,""],
- ["Yemek","Ayran yoğurttan yapılır.",1,""],
  ["Yemek","Domates botanik olarak bir meyvedir.",1,"Mutfakta sebze sayılsa da botanik olarak meyvedir."],
  ["Yemek","Lokum, temel olarak nişasta ve şekerle yapılır.",1,""],
- ["Yemek","Çikolata, kakao çekirdeğinden yapılır.",1,""],
- ["Yemek","Sushi, Çin mutfağına aittir.",0,"Sushi Japon mutfağındandır."],
  ["Teknoloji","USB, “Universal Serial Bus” anlamına gelir.",1,""],
- ["Teknoloji","1 bayt, 8 bittir.",1,""],
  ["Teknoloji","İlk iPhone 2007’de tanıtıldı.",1,""],
- ["Teknoloji","Android, Google’ın mobil işletim sistemidir.",1,""],
- ["Teknoloji","iOS, Samsung’un işletim sistemidir.",0,"iOS, Apple’ındır."],
  ["Teknoloji","İnternet ve WWW aynı şeydir.",0,"WWW, internet üzerinde çalışan bir hizmettir."],
  ["Teknoloji","Bit, bilginin en küçük birimidir.",1,""],
  ["Teknoloji","Ethernet kablosuz bir bağlantı teknolojisidir.",0,"Ethernet kablolu bir ağ teknolojisidir."],
- ["Teknoloji","Windows, Microsoft’un işletim sistemidir.",1,""],
- ["Teknoloji","Ctrl+Z, yapılan son işlemi geri alır.",1,""],
  ["Teknoloji","Bilgisayarın “beyni” ekran kartıdır.",0,"Bilgisayarın beyni işlemcidir (CPU)."],
- ["Teknoloji","Bluetooth, kablosuz bir bağlantı teknolojisidir.",1,""],
- ["Spor","Bir futbol maçı normal süresinde 90 dakikadır.",1,""],
- ["Spor","Basketbolda bir takım sahada 5 oyuncuyla oynar.",1,""],
  ["Spor","Wimbledon turnuvası çim kortta oynanır.",1,""],
  ["Spor","Olimpiyat bayrağında 6 halka vardır.",0,"Olimpiyat bayrağında 5 halka vardır."],
- ["Spor","Maraton 42,195 km’dir.",1,""],
  ["Spor","Golfte en az vuruşla bitiren kazanır.",1,""],
- ["Spor","Dünya Kupası her 4 yılda bir yapılır.",1,""],
  ["Spor","Yaz Olimpiyat Oyunları her 2 yılda bir yapılır.",0,"Yaz Olimpiyatları 4 yılda bir yapılır."],
  ["Spor","Basketbolda üçlük atış 3 sayıdır.",1,""],
- ["Spor","Buz hokeyi topla oynanır.",0,"Buz hokeyi “puck” denen disk ile oynanır."],
  ["Spor","Satrançta en güçlü taş vezirdir.",1,""],
- ["Spor","Voleybolda bir takım sahada 7 oyuncuyla oynar.",0,"Sahada 6 oyuncu bulunur."],
- ["Dil Bilgisi","“Herkes” kelimesi “herkez” diye yazılır.",0,"Doğrusu “herkes”."],
  ["Dil Bilgisi","“Birçok” kelimesi bitişik yazılır.",1,""],
  ["Dil Bilgisi","“Hiçbir” kelimesi bitişik yazılır.",1,""],
  ["Dil Bilgisi","“Her şey” ayrı yazılır.",1,""],
- ["Dil Bilgisi","“Yalnız” kelimesi “yanlız” diye yazılır.",0,"Doğrusu “yalnız”."],
  ["Dil Bilgisi","Türk alfabesinde 29 harf vardır.",1,""],
  ["Dil Bilgisi","Türkçe kelimeler “ğ” ile başlamaz.",1,""],
  ["Dil Bilgisi","Q, W ve X harfleri Türk alfabesinde yer alır.",0,"Bu üç harf Türk alfabesinde yoktur."],
- ["Dil Bilgisi","“Yanlış” kelimesi “yalnış” diye yazılır.",0,"Doğrusu “yanlış”."],
- ["Dil Bilgisi","“Zengin” kelimesinin zıt anlamlısı “fakir”dir.",1,""],
- ["Sanat & Edebiyat","“Mona Lisa”yı Leonardo da Vinci yaptı.",1,""],
  ["Sanat & Edebiyat","Beethoven, sağır olduktan sonra da beste yaptı.",1,""],
- ["Sanat & Edebiyat","“Hamlet”, Shakespeare’in eseridir.",1,""],
  ["Sanat & Edebiyat","“Sefiller”in yazarı Dostoyevski’dir.",0,"“Sefiller”in yazarı Victor Hugo’dur."],
  ["Sanat & Edebiyat","Standart bir piyanoda 88 tuş vardır.",1,""],
  ["Sanat & Edebiyat","“Guernica”yı Picasso yaptı.",1,""],
  ["Sanat & Edebiyat","Orhan Pamuk Nobel Edebiyat Ödülü almıştır.",1,""],
  ["Sanat & Edebiyat","“Yıldızlı Gece”yi Claude Monet yaptı.",0,"“Yıldızlı Gece” Van Gogh’un eseridir."],
  ["Sanat & Edebiyat","“Kürk Mantolu Madonna” Sabahattin Ali’nin romanıdır.",1,""],
- ["Sanat & Edebiyat","Keman bir üflemeli çalgıdır.",0,"Keman yaylı bir çalgıdır."],
- ["Sanat & Edebiyat","“Küçük Prens”in yazarı Jules Verne’dir.",0,"Yazarı Antoine de Saint-Exupéry’dir."],
- ["Sanat & Edebiyat","“Çalıkuşu” romanı Reşat Nuri Güntekin’indir.",1,""],
  ["Bilim","Güneşten sonra Dünya’ya en yakın yıldız Ay’dır.",0,"Ay bir yıldız değil, Dünya’nın uydusudur."],
- ["Bilim","Su, deniz seviyesinde 10 °C’de donar.",0,"Su, deniz seviyesinde 0 °C’de donar."],
  ["Bilim","Elektrik akımının birimi Volt’tur.",0,"Akımın birimi Amper’dir; Volt gerilimin birimidir."],
- ["Bilim","Ses, ışıktan daha hızlıdır.",0,"Işık, sesten kat kat hızlıdır."],
- ["Bilim","Jüpiter, Güneş Sistemi’nin en küçük gezegenidir.",0,"Jüpiter, Güneş Sistemi’nin en büyük gezegenidir."],
  ["Bilim","Bitkiler fotosentezde karbondioksit üretir.",0,"Bitkiler fotosentezde karbondioksit alır, oksijen üretir."],
  ["Bilim","Gece gökyüzünde çıplak gözle gördüğümüz yıldızların çoğu gezegendir.",0,"Gördüklerimizin çoğu yıldızdır."],
  ["Bilim","Işık hızı saniyede yaklaşık 300 km’dir.",0,"Işık saniyede yaklaşık 300.000 km gider."],
@@ -1254,28 +1196,192 @@ const DY = [
  ["Vücut & Sağlık","İnsanın normal vücut ısısı yaklaşık 42 °C’dir.",0,"Normal vücut ısısı yaklaşık 36–37 °C’dir."],
  ["Coğrafya","Nil Nehri Asya kıtasındadır.",0,"Nil Nehri Afrika’dadır."],
  ["Coğrafya","Mont Blanc, Afrika’nın en yüksek dağıdır.",0,"Afrika’nın en yüksek dağı Kilimanjaro’dur; Mont Blanc Alpler’dedir."],
- ["Coğrafya","Japonya’nın başkenti Kyoto’dur.",0,"Başkent Tokyo."],
- ["Coğrafya","Brezilya’nın başkenti Rio de Janeiro’dur.",0,"Başkent Brasília."],
  ["Coğrafya","Türkiye’nin en büyük gölü Tuz Gölü’dür.",0,"En büyük göl Van Gölü’dür."],
  ["Coğrafya","Erzurum, Akdeniz Bölgesi’ndedir.",0,"Erzurum Doğu Anadolu Bölgesi’ndedir."],
- ["Coğrafya","İzmir, Karadeniz Bölgesi’ndedir.",0,"İzmir Ege Bölgesi’ndedir."],
  ["Coğrafya","Pamukkale travertenleri Muğla’dadır.",0,"Pamukkale Denizli’dedir."],
- ["Coğrafya","Kapadokya, Ege Bölgesi’ndedir.",0,"Kapadokya İç Anadolu Bölgesi’ndedir."],
  ["Tarih","Ankara Savaşı’nı Yıldırım Bayezid kazandı.",0,"Savaşı Timur kazandı."],
- ["Tarih","Türkiye Cumhuriyeti’nin ilk cumhurbaşkanı İsmet İnönü’dür.",0,"İlk cumhurbaşkanı Mustafa Kemal Atatürk’tür."],
  ["Tarih","Kurtuluş Savaşı 1939–1945 yılları arasında yapıldı.",0,"Kurtuluş Savaşı 1919–1922 arasında yapıldı."],
  ["Tarih","Malazgirt Savaşı 1453’te yapıldı.",0,"Malazgirt Savaşı 1071’de yapıldı."],
  ["Tarih","Osmanlı’da ilk matbaayı Evliya Çelebi kurdu.",0,"İlk matbaayı İbrahim Müteferrika kurdu."],
  ["Hayvanlar","Arılar bal yapmaz.",0,"Bal arıları çiçek nektarından bal yapar."],
- ["Hayvanlar","Kartal bir memelidir.",0,"Kartal bir kuştur."],
- ["Hayvanlar","Köpekbalıkları memelidir.",0,"Köpekbalıkları balıktır."],
- ["Hayvanlar","Timsahlar memelidir.",0,"Timsahlar sürüngendir."],
- ["Yemek","Sucuk balıktan yapılır.",0,"Sucuk et (genellikle dana) ve baharattan yapılır."],
  ["Yemek","Çay bitkisi Türkiye’de en çok Antalya’da yetişir.",0,"Türkiye’de çay en çok Rize’de yetişir."],
  ["Spor","Satrançta her oyuncunun 10 piyonu vardır.",0,"Her oyuncunun 8 piyonu vardır."],
  ["Spor","Kaleci, ceza sahasının dışında da topu eliyle tutabilir.",0,"Kaleci elini yalnızca kendi ceza sahasında kullanabilir."],
- ["Teknoloji","Ctrl+C, kopyalanan şeyi yapıştırır.",0,"Ctrl+C kopyalar; yapıştırmak için Ctrl+V kullanılır."],
- ["Teknoloji","1 bayt, 4 bittir.",0,"1 bayt, 8 bittir."],
+ ["Bilim","Mars’ın iki doğal uydusu vardır.",1,"Phobos ve Deimos."],
+ ["Bilim","Altının atom numarası, demirinkinden büyüktür.",1,"Altın 79, demir 26."],
+ ["Bilim","Dünya yüzeyinin yaklaşık yüzde 71’i sularla kaplıdır.",1,""],
+ ["Bilim","Güneş’in ışığı Dünya’ya yaklaşık 8 dakikada ulaşır.",1,""],
+ ["Bilim","Merkür, Güneş’e en yakın olduğu için en sıcak gezegendir.",0,"En sıcak gezegen Venüs; yoğun atmosferi ısıyı hapsediyor."],
+ ["Bilim","Yıldırım asla aynı yere iki kez düşmez.",0,"Yüksek yapılara defalarca düşebilir."],
+ ["Bilim","Cam, çok yavaş akan bir sıvıdır.",0,"Cam amorf bir katıdır; akmaz."],
+ ["Bilim","Su donarken hacmi artar.",1,"Bu yüzden buz suyun üstünde yüzer."],
+ ["Bilim","Ses, suda havadakinden daha hızlı yayılır.",1,""],
+ ["Bilim","Atomun çekirdeğinde elektronlar bulunur.",0,"Çekirdekte proton ve nötron var; elektronlar çevresinde."],
+ ["Bilim","Dünya Güneş’e en yakın konumundayken Kuzey Yarımküre’de kıştır.",1,"Ocak başında Dünya Güneş’e en yakın; mevsimleri eksen eğikliği belirler."],
+ ["Bilim","Kar kristalleri altı kollu (altıgen) bir simetriye sahiptir.",1,""],
+ ["Bilim","Işık, bir saniyede Dünya’nın çevresini yaklaşık 7 kez dolaşabilecek hızdadır.",1,"Yaklaşık 300.000 km/sn."],
+ ["Bilim","Tüm metaller mıknatıs tarafından çekilir.",0,"Alüminyum, bakır, altın çekilmez."],
+ ["Bilim","Okyanus ve denizlerin tuzluluğu her yerde aynıdır.",0,"Ölü Deniz çok tuzlu; Baltık daha az tuzlu."],
+ ["Bilim","Ay’ın kendi ışığı yoktur; Güneş’in ışığını yansıtır.",1,""],
+ ["Bilim","Mikroskobun icadı hücrenin keşfini mümkün kıldı.",1,"Hücreyi ilk kez Robert Hooke gözlemledi."],
+ ["Vücut & Sağlık","İnsan vücudundaki kemiklerin yaklaşık dörtte biri ayaklardadır.",1,"206 kemiğin 52’si ayaklarda."],
+ ["Vücut & Sağlık","Beyin, vücut ağırlığının yaklaşık yüzde 2’si kadardır ama enerjinin yaklaşık yüzde 20’sini harcar.",1,""],
+ ["Vücut & Sağlık","Ölümden sonra tırnak ve saçlar uzamaya devam eder.",0,"Deri çekilir ve uzamış gibi görünür."],
+ ["Vücut & Sağlık","Parmakları çıtlatmak eklem iltihabına (artrit) yol açar.",0,"Bunu destekleyen bir kanıt yok."],
+ ["Vücut & Sağlık","Dilin her bölgesi yalnızca tek bir tadı algılar.",0,"“Dil haritası” bir efsanedir."],
+ ["Vücut & Sağlık","C vitamini nezleyi kesin olarak önler.",0,""],
+ ["Vücut & Sağlık","Alyuvarlar kemik iliğinde üretilir.",1,""],
+ ["Vücut & Sağlık","Karaciğer, hasar gördüğünde kendini yenileyebilir.",1,""],
+ ["Vücut & Sağlık","Soğukta kalmak tek başına grip virüsünü bulaştırır.",0,"Hastalığı virüs yapar; soğuk bağışıklığı zayıflatabilir."],
+ ["Vücut & Sağlık","Gözün rengi, irisdeki melanin miktarına bağlıdır.",1,""],
+ ["Vücut & Sağlık","İç kulak, yalnızca işitmeyi değil dengeyi de sağlar.",1,""],
+ ["Vücut & Sağlık","Esnemek bulaşıcıdır; başkasının esnemesini görünce esneme ihtimali artar.",1,""],
+ ["Coğrafya","Rusya hem Avrupa’da hem Asya’da toprağa sahiptir.",1,""],
+ ["Coğrafya","Afrika’da Avrupa’dan daha fazla ülke vardır.",1,""],
+ ["Coğrafya","Dünyanın en büyük çölü Sahra’dır.",0,"En büyük çöl Antarktika; en büyük sıcak çöl Sahra."],
+ ["Coğrafya","Kanada’nın en kalabalık şehri Ottawa’dır.",0,"En kalabalık şehir Toronto; Ottawa başkent."],
+ ["Coğrafya","Brezilya’da resmî dil İspanyolcadır.",0,"Brezilya’da Portekizce konuşulur."],
+ ["Coğrafya","İsviçre’nin resmî dillerinden biri İngilizcedir.",0,"Almanca, Fransızca, İtalyanca ve Romanşça."],
+ ["Coğrafya","Mısır, hem Afrika’da hem Asya’da toprağa sahiptir.",1,"Sina Yarımadası Asya’dadır."],
+ ["Coğrafya","Dünyanın en uzun kara sınırı Kanada ile ABD arasındadır.",1,""],
+ ["Coğrafya","Everest’in zirvesi, Dünya’nın merkezine en uzak noktadır.",0,"Dünyanın şeklinden dolayı bu nokta Ekvador’daki Chimborazo’dur."],
+ ["Coğrafya","Pasifik Okyanusu, Atlas Okyanusu’ndan daha büyüktür.",1,""],
+ ["Coğrafya","Güney Afrika’nın üç başkenti vardır.",1,"Pretoria, Cape Town ve Bloemfontein."],
+ ["Coğrafya","Nil Nehri güneyden kuzeye doğru akar.",1,""],
+ ["Coğrafya","Tuz Gölü, Türkiye’nin ikinci büyük gölüdür.",1,""],
+ ["Coğrafya","İstanbul, Avrupa’nın en kalabalık şehridir.",1,""],
+ ["Coğrafya","Sahra Çölü, Afrika’nın yaklaşık üçte birini kaplar.",1,""],
+ ["Coğrafya","Kuzey Kutbu noktasında kara parçası yoktur; orası buzla kaplı bir denizdir.",1,""],
+ ["Tarih","Napolyon, zamanının ortalamasına göre belirgin biçimde kısa boyluydu.",0,"Yaklaşık 1,68–1,70 m idi; “kısa” imajı yanlış anlaşılmadan doğdu."],
+ ["Tarih","Vikingler boynuzlu miğfer takardı.",0,"Bu imaj 19. yüzyıl tiyatrosundan kalmadır."],
+ ["Tarih","Çin Seddi uzaydan çıplak gözle kolayca görülebilir.",0,""],
+ ["Tarih","Kleopatra, Giza Piramitleri’nin yapıldığı zamandan çok Ay’a ilk inişe yakın bir çağda yaşamıştır.",1,"Piramitlerle arasında yaklaşık 2500 yıl vardı."],
+ ["Tarih","İstanbul fethedildiğinde son Bizans imparatoru XI. Konstantinos’tu.",1,""],
+ ["Tarih","Berlin Duvarı’nın yapımına 1961’de başlandı.",1,""],
+ ["Tarih","ABD Bağımsızlık Bildirgesi 1789’da yayımlandı.",0,"1776’da yayımlandı."],
+ ["Tarih","Mustafa Kemal’e “Atatürk” soyadı 1934’te verildi.",1,""],
+ ["Tarih","Lozan Antlaşması imzalandığında Hatay Türkiye’ye bağlıydı.",0,"Hatay 1939’da Türkiye’ye katıldı."],
+ ["Tarih","Antik Olimpiyat Oyunları dört yılda bir yapılırdı.",1,""],
+ ["Tarih","Fatih Sultan Mehmet, İstanbul’u fethettiğinde 21 yaşındaydı.",1,""],
+ ["Tarih","Kanuni Sultan Süleyman, Osmanlı’nın onuncu padişahıdır.",1,""],
+ ["Tarih","Tutankhamon’un mezarı 1922’de keşfedildi.",1,"Howard Carter tarafından."],
+ ["Tarih","“Amerika” adı, kaşif Amerigo Vespucci’den gelir.",1,""],
+ ["Tarih","Pompei kenti, Vezüv Yanardağı’nın patlamasıyla yok oldu.",1,""],
+ ["Tarih","Türk kadınları yerel seçimlerde oy kullanma hakkını 1930’da kazandı.",1,"Milletvekili seçme ve seçilme hakkı ise 1934’te geldi."],
+ ["Tarih","Türkiye, NATO’ya 1952’de katıldı.",1,""],
+ ["Tarih","Kurtuluş Savaşı döneminde TBMM’nin ilk Meclis Başkanı İsmet İnönü’ydü.",0,"İlk başkan Mustafa Kemal’di."],
+ ["Hayvanlar","Köpekler dünyayı yalnızca siyah-beyaz görür.",0,"Sınırlı renk görürler (özellikle mavi ve sarı tonlar)."],
+ ["Hayvanlar","Baykuşlar başlarını yaklaşık 270 dereceye kadar çevirebilir.",1,""],
+ ["Hayvanlar","Yarasalar kördür.",0,"Gözleri görür; ayrıca ses yankısıyla yön bulurlar."],
+ ["Hayvanlar","Devekuşları tehlike anında başlarını kuma gömer.",0,"Bu bir efsane."],
+ ["Hayvanlar","Köpekbalıklarının iskeleti kemik değil kıkırdaktır.",1,""],
+ ["Hayvanlar","Bal arısı soktuktan sonra ölür.",1,"İğnesi vücudundan kopar."],
+ ["Hayvanlar","Gergedan boynuzu kemikten oluşur.",0,"Saç ve tırnaklardaki keratinden oluşur."],
+ ["Hayvanlar","Salyangozların ağzında binlerce küçük diş vardır.",1,""],
+ ["Hayvanlar","Kelebekler tatlarını ayaklarıyla algılar.",1,""],
+ ["Hayvanlar","Fil, zıplayamayan birkaç memeliden biridir.",1,""],
+ ["Hayvanlar","Koala bir ayı türüdür.",0,"Koala bir keseli hayvandır."],
+ ["Hayvanlar","Kutup ayısının derisi siyahtır.",1,"Tüyleri şeffaftır, beyaz görünür."],
+ ["Hayvanlar","Yunuslar uyurken beyinlerinin yarısı uyanık kalır.",1,""],
+ ["Hayvanlar","Kediler tatlı tadını algılayamaz.",1,"Tatlı tat reseptörleri çalışmaz."],
+ ["Hayvanlar","Karıncalar kendi ağırlıklarının onlarca katını taşıyabilir.",1,""],
+ ["Yemek","Çilek, botanik olarak yalancı meyvedir.",1,"Tohumlar (aslında asıl meyveler) dışındadır."],
+ ["Yemek","Bal, doğru saklandığında binlerce yıl bozulmadan kalabilir.",1,""],
+ ["Yemek","Havuç yemek geceleri görme yeteneğini belirgin biçimde artırır.",0,"Bu bir savaş dönemi propaganda efsanesi."],
+ ["Yemek","Yeşil çay ve siyah çay aynı bitkiden elde edilir.",1,"Fark işleme (fermantasyon) yöntemindedir."],
+ ["Yemek","Biberin acılığını kapsaisin maddesi verir.",1,""],
+ ["Yemek","Mısır, Amerika kıtası kökenli bir bitkidir.",1,""],
+ ["Yemek","Karpuzun yaklaşık yüzde 90’ı sudur.",1,""],
+ ["Yemek","Elma, armut ile aynı bitki ailesindendir.",1,"İkisi de gül ailesinden."],
+ ["Yemek","Türkiye, dünyanın en büyük fındık üreticisidir.",1,""],
+ ["Yemek","Safran, bir çiçeğin tepeciklerinden elde edilir.",1,"Safran çiğdeminden."],
+ ["Yemek","Kakao ağacı Avrupa kökenlidir.",0,"Orta ve Güney Amerika kökenlidir."],
+ ["Teknoloji","“Wi-Fi”, “Wireless Fidelity” sözcüklerinin kısaltmasıdır.",0,"Bir marka adıdır; açılımı resmî değildir."],
+ ["Teknoloji","İlk bilgisayar faresi ahşaptan yapılmıştı.",1,""],
+ ["Teknoloji","Google’ın ilk adı “BackRub” idi.",1,""],
+ ["Teknoloji","Elektrikli araçlar, benzinli arabalardan önce icat edildi.",1,""],
+ ["Teknoloji","Dünyanın ilk web sitesi 1991’de yayına girdi.",1,""],
+ ["Teknoloji","OLED ekranlarda karanlık mod pil tasarrufu sağlar.",1,"Siyah pikseller ışık yaymaz."],
+ ["Teknoloji","QR kod ilk olarak Toyota’nın üretim hattı için geliştirildi.",1,"Japonya’da, 1994’te."],
+ ["Teknoloji","“Emoji” sözcüğü İngilizce “emotion” (duygu) sözcüğünden gelir.",0,"Japonca “resim” + “harf” kelimelerinden gelir."],
+ ["Teknoloji","İlk SMS 1992’de gönderildi.",1,""],
+ ["Teknoloji","Yapay zekâ terimi ilk kez 1956’daki Dartmouth toplantısında kullanıldı.",1,""],
+ ["Teknoloji","İnternetin ilk atası olan ARPANET, Sovyetler Birliği tarafından kuruldu.",0,"ABD’de kuruldu."],
+ ["Spor","Ay’da oynanan ilk spor golftür.",1,"Alan Shepard, 1971."],
+ ["Spor","Tenis skorunda “deuce”, 40-40 anlamına gelir.",1,""],
+ ["Spor","Basketbolu icat eden kişi James Naismith’tir.",1,""],
+ ["Spor","İlk Dünya Kupası Brezilya’da oynandı.",0,"1930’da Uruguay’da oynandı."],
+ ["Spor","Voleybol, basketboldan sonra icat edilmiştir.",1,"Basketbol 1891, voleybol 1895."],
+ ["Spor","Muhammed Ali’nin doğum adı Cassius Clay’dir.",1,""],
+ ["Spor","Pelé, Dünya Kupası’nı üç kez kazanan tek futbolcudur.",1,"1958, 1962 ve 1970."],
+ ["Spor","Olimpiyat altın madalyaları tamamen saf altındandır.",0,"Büyük kısmı gümüş; üzeri altın kaplamadır."],
+ ["Spor","Sarı ve kırmızı kartlar ilk kez 1970 Dünya Kupası’nda kullanıldı.",1,""],
+ ["Spor","Formula 1’de Monako Grand Prix’si Monte Carlo sokaklarında yapılır.",1,""],
+ ["Spor","Tour de France’ta genel klasman lideri yeşil formayı giyer.",0,"Lider sarı formayı giyer."],
+ ["Spor","Michael Phelps, tüm zamanların en çok olimpiyat madalyası kazanan sporcusudur.",1,""],
+ ["Dil Bilgisi","Türkçe, sondan eklemeli bir dildir.",1,""],
+ ["Dil Bilgisi","“Birşey” sözcüğü bitişik yazılır.",0,"Doğrusu “bir şey”."],
+ ["Dil Bilgisi","“Şöför” kelimesi doğru yazımdır.",0,"Doğrusu “şoför”."],
+ ["Dil Bilgisi","“Orjinal” kelimesi doğru yazımdır.",0,"Doğrusu “orijinal”."],
+ ["Dil Bilgisi","“Antrenman” kelimesi doğru yazılmıştır.",1,""],
+ ["Dil Bilgisi","“Herhangi” kelimesi bitişik yazılır.",1,""],
+ ["Dil Bilgisi","“Hiç kimse” ifadesi bitişik yazılır.",0,"Doğrusu “hiç kimse” (ayrı)."],
+ ["Dil Bilgisi","“Birkaç” kelimesi bitişik yazılır.",1,""],
+ ["Dil Bilgisi","“Meşgul” kelimesi “meşğul” diye yazılır.",0,"Doğrusu “meşgul”."],
+ ["Dil Bilgisi","Bağlaç olan “de/da” kendinden önceki sözcükten ayrı yazılır.",1,""],
+ ["Sanat & Edebiyat","“Mona Lisa” tablosu Louvre Müzesi’ndedir.",1,""],
+ ["Sanat & Edebiyat","Mozart 35 yaşında hayatını kaybetti.",1,""],
+ ["Sanat & Edebiyat","Nobel Edebiyat Ödülü’nü alan ilk Türk yazar Yaşar Kemal’dir.",0,"Ödülü 2006’da Orhan Pamuk aldı."],
+ ["Sanat & Edebiyat","Ayasofya’yı Mimar Sinan yapmıştır.",0,"Ayasofya Sinan’dan yaklaşık bin yıl önce, Bizans döneminde yapıldı."],
+ ["Sanat & Edebiyat","Sultanahmet (Mavi) Camii’ni Mimar Sinan yapmıştır.",0,"Mimarı Sedefkâr Mehmed Ağa’dır."],
+ ["Sanat & Edebiyat","İstiklal Marşı 1921’de kabul edildi.",1,"12 Mart 1921."],
+ ["Sanat & Edebiyat","Leonardo da Vinci solaktı.",1,""],
+ ["Sanat & Edebiyat","Dede Korkut hikâyeleri Oğuz Türklerine dayanır.",1,""],
+ ["Sanat & Edebiyat","Pablo Picasso Fransız asıllı bir ressamdır.",0,"İspanyoldur, Fransa’da yaşadı."],
+ ["Sanat & Edebiyat","“Sefiller”in yazarı Victor Hugo’dur.",1,""],
+ ["Bilim","Elektrik akımı yalnızca metallerden geçebilir.",0,"Tuzlu su, grafit gibi maddeler de iletir."],
+ ["Bilim","Dünya’nın çekirdeği tamamen katıdır.",0,"Dış çekirdek sıvıdır."],
+ ["Bilim","Ay, kendi etrafında hiç dönmez.",0,"Dönüş süresi Dünya çevresindeki turuna eşittir; bu yüzden hep aynı yüzünü görürüz."],
+ ["Bilim","Güneş’in yüzeyi, çekirdeğinden daha sıcaktır.",0,"Çekirdek yaklaşık 15 milyon °C, yüzey yaklaşık 5500 °C."],
+ ["Bilim","Evrende en az bulunan element hidrojendir.",0,"Hidrojen evrende en bol elementtir."],
+ ["Bilim","Dünya atmosferinde en çok bulunan ikinci gaz karbondioksittir.",0,"İkinci sırada oksijen var."],
+ ["Vücut & Sağlık","Beyin dokusu ağrıyı hisseder.",0,"Beyinde ağrı reseptörü yoktur; başın diğer dokuları ağrıyı hisseder."],
+ ["Vücut & Sağlık","Mide özsuyu bazik bir sıvıdır.",0,"Mide asidi güçlü bir asittir."],
+ ["Vücut & Sağlık","Gözdeki retinaya düşen görüntü düzdür, ters değildir.",0,"Görüntü retinada ters oluşur; beyin onu düzeltir."],
+ ["Vücut & Sağlık","Kan grubu AB negatif, evrensel kan vericidir.",0,"Evrensel verici O Rh negatiftir."],
+ ["Coğrafya","Afrika, dünyanın en büyük kıtasıdır.",0,"En büyük kıta Asya’dır."],
+ ["Coğrafya","Hazar Denizi, Karadeniz’e doğrudan bağlıdır.",0,"İkisi birbirinden ayrı su kütleleridir."],
+ ["Coğrafya","Dünyanın en yüksek şelalesi Niagara’dır.",0,"En yüksek şelale Angel Şelalesi (Venezuela)."],
+ ["Coğrafya","Grönland tamamen bağımsız bir ülkedir.",0,"Danimarka Krallığı içinde özerk bir bölgedir."],
+ ["Coğrafya","Ürdün, Türkiye’nin kara sınırı komşularından biridir.",0,"Türkiye ile Ürdün’ün ortak sınırı yoktur."],
+ ["Coğrafya","Ölü Deniz, deniz seviyesinden yaklaşık 400 metre yüksekte yer alır.",0,"Deniz seviyesinin yaklaşık 400 m altındadır."],
+ ["Tarih","Atatürk, Büyük Taarruz sırasında Başkomutan değildi.",0,"Başkomutan Mustafa Kemal’di; Genelkurmay Başkanı Fevzi Çakmak’tı."],
+ ["Tarih","Türkiye, İkinci Dünya Savaşı’nın büyük bölümünde fiilen savaşa girmiştir.",0,"Savaşın büyük bölümünde tarafsız kaldı; 1945’te sembolik olarak girdi."],
+ ["Tarih","Mısır piramitlerinin kölelerin zorla çalıştırılmasıyla yapıldığı kesin olarak kanıtlanmıştır.",0,"Arkeolojik bulgular ücretli işçileri işaret eder."],
+ ["Tarih","Amerika’ya ulaşan ilk Avrupalı Kristof Kolomb’dur.",0,"Vikingler (Leif Erikson) yaklaşık 500 yıl önce ulaşmıştı."],
+ ["Tarih","Tanzimat Fermanı’nı II. Abdülhamid ilan etti.",0,"Abdülmecid ilan etti (1839)."],
+ ["Tarih","Kurtuluş Savaşı’nda TBMM İstanbul’da toplandı.",0,"Ankara’da toplandı."],
+ ["Hayvanlar","Zürafanın boynunda 14 omur vardır.",0,"İnsanlar gibi 7 omur vardır; ama çok uzundur."],
+ ["Hayvanlar","Penguenler yalnızca Antarktika’da yaşar.",0,"Güney Afrika ve Galápagos kıyılarında da yaşayan türleri var."],
+ ["Hayvanlar","Tavşan bir kemirgendir.",0,"Tavşanlar kemirgen değil, lagomorf grubundandır."],
+ ["Hayvanlar","Denizatında yavruyu dişi taşır ve doğurur.",0,"Yavruyu erkek taşır."],
+ ["Hayvanlar","Ahtapotun altı kolu vardır.",0,"Sekiz kolu vardır."],
+ ["Yemek","Avokado botanik olarak bir sebzedir.",0,"Botanik olarak bir meyvedir (büyük bir bakla)."],
+ ["Yemek","Çikolatada hiç kafein bulunmaz.",0,"Az miktarda kafein ve teobromin içerir."],
+ ["Yemek","Süt kaynatıldığında kalsiyumu tamamen yok olur.",0,"Kalsiyum ısıyla bozulmaz."],
+ ["Yemek","Türkiye’de en çok muz Karadeniz’de yetiştirilir.",0,"Muz üretiminde Akdeniz kıyıları (Mersin, Antalya) başta gelir."],
+ ["Teknoloji","İlk e-posta 1995’te gönderilmiştir.",0,"İlk e-posta 1971’de gönderildi."],
+ ["Teknoloji","Java ile JavaScript aynı programlama dilinin iki adıdır.",0,"Birbirinden tamamen farklı dillerdir."],
+ ["Teknoloji","Telefonu icat eden kişi Thomas Edison’dur.",0,"Telefonun mucidi olarak Graham Bell anılır."],
+ ["Teknoloji","World Wide Web’i Bill Gates geliştirmiştir.",0,"Tim Berners-Lee geliştirdi."],
+ ["Spor","Basketbolda serbest atış 2 sayıdır.",0,"Serbest atış 1 sayıdır."],
+ ["Spor","Satrançta ilk hamleyi siyah taşlar oynar.",0,"İlk hamle beyazındır."],
+ ["Spor","Türkiye, 2002 Dünya Kupası’nı ikinci tamamladı.",0,"Üçüncü oldu."],
+ ["Spor","Kırmızı kart gören futbolcunun yerine yedek oyuncu girebilir.",0,"Takım eksik oynar."],
+ ["Sanat & Edebiyat","“Romeo ve Juliet” Roma’da geçer.",0,"Hikâye Verona’da geçer."],
+ ["Sanat & Edebiyat","“Dokuzuncu Senfoni”nin bestecisi Mozart’tır.",0,"Beethoven’dır."],
+ ["Sanat & Edebiyat","Nâzım Hikmet, Nobel Edebiyat Ödülü kazanmıştır.",0,"Nobel Edebiyat Ödülü’nü alan Türk yazar Orhan Pamuk’tur."],
+ ["Sanat & Edebiyat","“Kürk Mantolu Madonna”nın yazarı Orhan Pamuk’tur.",0,"Sabahattin Ali’nindir."],
 ];
 
 </script>
@@ -1553,6 +1659,7 @@ function startPresence(onCount){
 </script>
 <script>
 /* ===== OYUN MOTORU: yalnızca oda kurucusunun telefonunda çalışır, herkese durumu yayınlar ===== */
+const CAT_OFF=['Zihinden','Mantık','Emoji Atasözü','Hayat Tecrübesi'];
 const MAXP=12,KINDS=['bil','yakin','ping','dy','rf','sahne'],DUEL_PH=['vs','bil','yk','pg','dy','rf','sw','sp'];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const cleanTxt=(s,n)=>[...String(s==null?'':s).replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim()].slice(0,n).join('').trim();
@@ -1578,8 +1685,8 @@ function pgFind(P,k){
 }
 
 function createEngine({hostPid,hostName,code,send,onSnapshot,pickQ,restore}){
- const fresh=()=>({s:0,plays:0,votes:0,oracle:0,wins:{bil:0,yakin:0,ping:0,dy:0,rf:0,sahne:0},rfb:0,st:0,bs:0,jk:1,fan:0,up:0,rts:0,rtn:0});
- const G={rid:randStr(8),v:0,hid:'p1',ph:'lobby',set:{where:'uzak',types:{bil:1,yakin:1,ping:1,dy:1,rf:1,sahne:1},len:10,teams:0,catOff:[]},P:[],nid:1,n:0,len:10,pairs:{},bag:[],lastType:null,last:[],D:null,x:null,did:0,ack:{},ban:{}};
+ const fresh=()=>({s:0,plays:0,ok:0,fast:0,votes:0,oracle:0,wins:{bil:0,yakin:0,ping:0,dy:0,rf:0,sahne:0},rfb:0,st:0,bs:0,jk:1,fan:0,up:0,rts:0,rtn:0});
+ const G={rid:randStr(8),v:0,hid:'p1',ph:'lobby',set:{mode:'all',where:'uzak',types:{bil:1,yakin:1,ping:1,dy:1,rf:0,sahne:0},len:10,teams:0,catOff:CAT_OFF.slice()},P:[],nid:1,n:0,len:10,pairs:{},bag:[],lastType:null,last:[],D:null,x:null,did:0,ack:{},ban:{}};
  let S={},T=0,wall=Date.now(),tasks=[],dl=0,lastPush=0,dirty=false,dead=false;
  const reset=()=>{tasks=[]};
  const after=(ms,fn)=>tasks.push({due:T+ms,fn});
@@ -1606,7 +1713,7 @@ function createEngine({hostPid,hostName,code,send,onSnapshot,pickQ,restore}){
    }
   }
   return JSON.parse(JSON.stringify({k:'kg1',t:'s',rid:G.rid,v:++G.v,code,hid:G.hid,ph:G.ph,set:G.set,
-   pl:G.P.map(p=>({id:p.id,pid:p.pid,n:p.n,c:p.c,tm:p.tm||0,s:p.s,on:isOn(p),plays:p.plays,votes:p.votes,oracle:p.oracle,wins:p.wins,st:p.st,bs:p.bs,jk:p.jk,fan:p.fan,up:p.up,rt:p.rtn?Math.round(p.rts/p.rtn):0,rtn:p.rtn,rfb:p.rfb||0})),
+   pl:G.P.map(p=>({id:p.id,pid:p.pid,n:p.n,c:p.c,tm:p.tm||0,s:p.s,on:isOn(p),plays:p.plays,ok:p.ok||0,fast:p.fast||0,votes:p.votes,oracle:p.oracle,wins:p.wins,st:p.st,bs:p.bs,jk:p.jk,fan:p.fan,up:p.up,rt:p.rtn?Math.round(p.rts/p.rtn):0,rtn:p.rtn,rfb:p.rfb||0})),
    n:G.n,len:G.len,d:G.D,x,ack:G.ack}));
  }
  function flush(){
@@ -1636,6 +1743,7 @@ function createEngine({hostPid,hostName,code,send,onSnapshot,pickQ,restore}){
   if(G.ph!=='lobby'&&G.P.length<2)return toLobby();
   if(inDuel&&DUEL_PH.includes(G.ph))dropDuel(p.n);
   else if(inDuel&&G.ph==='sv')svCheck();
+  else if(G.ph==='aq')arCheck();
   push();
  }
  function dropDuel(name){
@@ -1645,14 +1753,16 @@ function createEngine({hostPid,hostName,code,send,onSnapshot,pickQ,restore}){
  }
 
  /* ---- maç akışı ---- */
- const availTypes=()=>KINDS.filter(k=>G.set.types[k]&&(k!=='sahne'||online().length>=3));
+ const availTypes=()=>KINDS.filter(k=>G.set.types[k]&&k!=='sahne');
+ const allMode=()=>G.set.mode!=='duel';
+ const nextRound=()=>allMode()?arNext():nextDuel();
  const catOk=c=>!(G.set.catOff||[]).includes(c);
  function assignTeams(){shuffle(G.P.slice()).forEach((p,i)=>p.tm=i%2)}
  function startMatch(){
-  if(online().length<2||!availTypes().length)return;
+  if(online().length<2||!(allMode()?arTypes():availTypes()).length)return;
   G.P.forEach(p=>Object.assign(p,fresh()));
   if(G.set.teams){const on=online();if(G.P.some(p=>p.tm===undefined)||!on.some(p=>p.tm===0)||!on.some(p=>p.tm===1))assignTeams()}
-  G.n=0;G.len=G.set.len;G.pairs={};G.bag=[];G.lastType=null;G.last=[];nextDuel();
+  G.n=0;G.len=G.set.len;G.pairs={};G.bag=[];G.lastType=null;G.last=[];nextRound();
  }
  function nextType(){
   const av=availTypes();if(!av.length)return null;
@@ -1995,6 +2105,96 @@ function createEngine({hostPid,hostName,code,send,onSnapshot,pickQ,restore}){
   });
  }
 
+
+ /* ---- 6) Herkes Yarışsın: herkes aynı soruyu aynı anda yanıtlar ---- */
+ const AKINDS=['bil','dy','yakin'],ALIM={bil:16000,dy:10000,yakin:25000};
+ const arTypes=()=>AKINDS.filter(k=>G.set.types[k]);
+ function arKind(){
+  const av=arTypes();if(!av.length)return null;
+  G.bag=G.bag.filter(t=>av.includes(t));
+  if(!G.bag.length){G.bag=shuffle(av.slice());if(G.bag.length>1&&G.bag[0]===G.lastType)G.bag.push(G.bag.shift())}
+  return G.lastType=G.bag.shift();
+ }
+ function dyRow(){
+  const want=Math.random()<.5;let r;
+  for(let k=0;k<5;k++){r=DY[pickQ('dy',DY.length,i=>catOk(DY[i][0]))];if(!!r[2]===want)break}
+  return r;
+ }
+ function arNext(){
+  reset();S={};
+  if(G.n>=G.len)return toFinal();
+  const on=online(),kind=on.length>=2?arKind():null;
+  if(!kind){G.ph='wait';G.D=null;G.x=null;return push()}
+  G.n++;G.D=null;
+  const x={kind,final:G.n===G.len,qn:G.n,sub:'count',sn:0,done:{}};
+  S.ans={};
+  if(kind==='bil'){const q=BIL[pickQ('bil',BIL.length,i=>catOk(BIL[i][0]))],opts=shuffle(q.slice(2));Object.assign(x,{cat:q[0],q:q[1],opts});S.ok=opts.indexOf(q[2])}
+  else if(kind==='dy'){const r=dyRow();Object.assign(x,{cat:r[0],q:r[1]});S.ok=r[2]?1:0;S.note=r[3]||''}
+  else{const [q,ans,unit,yr]=YAKIN[pickQ('yakin',YAKIN.length)];Object.assign(x,{cat:'Kim Daha Yakın',q,unit,yr:!!yr});S.num=ans}
+  G.x=x;G.ph='aq';
+  const wait=G.n===1?2800:1700,lim=ALIM[kind];
+  setDl(wait);push();
+  after(wait,()=>{x.sub='q';S.t0=T;setDl(lim);push();after(lim+1200,arResolve)});
+ }
+ function arAnswer(p,m){
+  const x=G.x;if(G.ph!=='aq'||!x||x.sub!=='q'||m.qn!==x.qn||S.ans[p.id])return;
+  let a;
+  if(x.kind==='yakin'){const v=Number(m.v);if(m.v===null||m.v===''||!Number.isFinite(v)||v<0||v>1e12)return;a={v}}
+  else if(x.kind==='bil'){const i=Number(m.i);if(![0,1,2,3].includes(i))return;a={i,ok:i===S.ok}}
+  else{if(m.c!==0&&m.c!==1)return;a={c:m.c,ok:m.c===S.ok}}
+  a.rt=Math.round(num(m.rt,100,40000,40000));
+  S.ans[p.id]=a;x.done[p.id]=true;x.sn=Object.keys(S.ans).length;
+  arCheck();push();
+ }
+ function arCheck(){
+  const x=G.x;if(G.ph!=='aq'||!x||x.sub!=='q'||S.closing)return;
+  const on=online();
+  if(on.length&&on.every(p=>S.ans[p.id])){S.closing=true;after(900,arResolve)}
+ }
+ function arResolve(){
+  const x=G.x;if(G.ph!=='aq'||!x||x.sub!=='q')return;
+  reset();
+  const mult=x.final?2:1,before={},res={};G.P.forEach(p=>before[p.id]=p.s);
+  const got=G.P.filter(p=>S.ans[p.id]);
+  let fastId=null;
+  if(x.kind==='yakin'){
+   const rows=got.map(p=>({id:p.id,d:Math.abs(S.ans[p.id].v-S.num),rt:S.ans[p.id].rt})).sort((a,b)=>a.d-b.d||a.rt-b.rt);
+   const ds=[...new Set(rows.map(r=>r.d))],best=ds[0],second=ds[1];
+   for(const p of G.P){
+    const a=S.ans[p.id];
+    if(!a){p.st=0;continue}
+    const df=Math.abs(a.v-S.num);
+    let pts=0,hit=false;
+    if(df===best){pts=(2+(df===0?1:0))*mult;hit=true}
+    else if(df===second&&rows.length>=3)pts=1*mult;
+    if(hit){p.st++;p.bs=Math.max(p.bs,p.st);p.ok++;p.wins.yakin=(p.wins.yakin||0)+1;p.rts+=a.rt;p.rtn++;if(p.st>=3)pts++}else p.st=0;
+    p.s+=pts;res[p.id]={v:a.v,df,hit,rt:a.rt};
+   }
+   x.rank=rows.map(r=>r.id);x.num=S.num;
+  }else{
+   const right=got.filter(p=>S.ans[p.id].ok).sort((a,b)=>S.ans[a.id].rt-S.ans[b.id].rt);
+   if(right.length>=2)fastId=right[0].id;
+   for(const p of G.P){
+    const a=S.ans[p.id];
+    if(!a){p.st=0;continue}
+    if(a.ok){
+     let pts=(1+(p.id===fastId?1:0))*mult;
+     p.st++;p.bs=Math.max(p.bs,p.st);p.ok++;p.wins[x.kind]=(p.wins[x.kind]||0)+1;p.rts+=a.rt;p.rtn++;
+     if(p.id===fastId)p.fast++;
+     if(p.st>=3)pts++;
+     p.s+=pts;
+    }else p.st=0;
+    res[p.id]=x.kind==='bil'?{i:a.i,ok:a.ok,rt:a.rt}:{c:a.c,ok:a.ok,rt:a.rt};
+   }
+   x.ok=S.ok;x.note=S.note||'';x.fast=fastId;
+  }
+  G.P.forEach(p=>{const d=p.s-before[p.id];if(!res[p.id])res[p.id]={none:true};res[p.id].d=d;res[p.id].st=p.st});
+  Object.assign(x,{sub:'rev',res});
+  const hold=x.kind==='yakin'?7500:x.kind==='dy'?6000:5500;
+  setDl(hold);push();
+  after(hold,arNext);
+ }
+
  /* ---- gelen istekler ---- */
  function act(pid,m){
   if(dead||!m||typeof m.a!=='string'||typeof pid!=='string'||pid.length>40)return;
@@ -2006,7 +2206,7 @@ function createEngine({hostPid,hostName,code,send,onSnapshot,pickQ,restore}){
   const host=p.id===G.hid,D=G.D,mine=D&&m.did===D.id;
   switch(m.a){
    case 'leave':if(!host)removePlayer(p);break;
-   case 'set':if(host&&G.ph==='lobby'&&m.set){const s=m.set;G.set={where:s.where==='yakin'?'yakin':'uzak',types:Object.fromEntries(KINDS.map(k=>[k,s.types&&s.types[k]?1:0])),len:[6,10,16].includes(s.len)?s.len:10,teams:s.teams?1:0,catOff:Array.isArray(s.catOff)?[...new Set(s.catOff.map(x=>cleanTxt(x,30)).filter(Boolean))].slice(0,30):[]};push()}break;
+   case 'set':if(host&&G.ph==='lobby'&&m.set){const s=m.set;G.set={mode:s.mode==='duel'?'duel':'all',where:'uzak',types:Object.fromEntries(KINDS.map(k=>[k,k!=='sahne'&&s.types&&s.types[k]?1:0])),len:[6,10,16].includes(s.len)?s.len:10,teams:s.teams?1:0,catOff:Array.isArray(s.catOff)?[...new Set(s.catOff.map(x=>cleanTxt(x,30)).filter(Boolean))].slice(0,30):[]};push()}break;
    case 'teams':if(host&&G.ph==='lobby'){assignTeams();push()}break;
    case 'start':if(host&&G.ph==='lobby')startMatch();break;
    case 'kick':if(host){const t=byId(m.who);if(t&&t.id!==G.hid){G.ban[t.pid]=1;reject(t.pid,'kicked');removePlayer(t)}}break;
@@ -2014,7 +2214,10 @@ function createEngine({hostPid,hostName,code,send,onSnapshot,pickQ,restore}){
    case 'bet':if(mine&&G.ph==='vs'&&!isDuelist(p.id)&&isDuelist(m.on)){D.bets[p.id]=m.on;push()}break;
    case 'joker':if(mine&&G.ph==='vs'&&isDuelist(p.id)&&!D.golden&&!D.ready[p.id]&&p.jk>0){D.jk[p.id]=!D.jk[p.id];push()}break;
    case 'force':if(host&&mine)startDuel();break;
-   case 'skip':if(host&&mine&&(DUEL_PH.includes(G.ph)||G.ph==='sv')){if(D.golden)toFinal();else{if(G.ph==='vs')G.n--;nextDuel()}}break;
+   case 'skip':if(host&&G.ph==='aq'){arNext();break}
+    if(host&&mine&&(DUEL_PH.includes(G.ph)||G.ph==='sv')){if(D.golden)toFinal();else{if(G.ph==='vs')G.n--;nextDuel()}}break;
+   case 'aans':arAnswer(p,m);break;
+   case 'anext':if(host&&G.ph==='aq'&&G.x&&G.x.sub==='rev')arNext();break;
    case 'ans':if(mine)bilAnswer(p,m);break;
    case 'dyans':if(mine)dyAnswer(p,m);break;
    case 'spred':if(mine)pgPred(p,m);break;
@@ -2046,10 +2249,10 @@ function createEngine({hostPid,hostName,code,send,onSnapshot,pickQ,restore}){
    if(k<0)break;tasks.splice(k,1)[0].fn();
   }
   let changed=false;for(const p of G.P){const o=isOn(p);if(o!==p.on){p.on=o;changed=true}}
-  if(changed){push();if(G.ph==='sv')svCheck()}
+  if(changed){push();if(G.ph==='sv')svCheck();if(G.ph==='aq')arCheck()}
   if(DUEL_PH.includes(G.ph)){const gone=[G.D.a,G.D.b].map(byId).find(p=>p&&!isOn(p)&&T-p.seen>14000);if(gone)dropDuel(gone.n)}
   if(G.ph==='pg'&&G.x.sub==='play'&&T-S.turnStart>=S.T[G.x.act]+900)pgLose(G.x.act);
-  if(G.ph==='wait'&&online().length>=2&&availTypes().length&&!tasks.length)after(1500,nextDuel);
+  if(G.ph==='wait'&&online().length>=2&&(allMode()?arTypes():availTypes()).length&&!tasks.length)after(1500,nextRound);
   if(now-lastPush>2500)push();
  }
 
@@ -2059,7 +2262,8 @@ function createEngine({hostPid,hostName,code,send,onSnapshot,pickQ,restore}){
   G.P.forEach((p,i)=>{G.P[i]=Object.assign(fresh(),p);p.seen=0;p.on=true;if(p.id===G.hid)p.pid=hostPid});
   G.P.forEach(p=>{p.seen=0;p.on=true;if(p.id===G.hid)p.pid=hostPid});
   if(G.D&&!G.D.jk)G.D.jk={};
-  if(DUEL_PH.includes(G.ph)||G.ph==='sv'){G.ph='vs';G.D.ready={};G.D.res=null;G.D.id=++G.did;G.x={where:G.set.where}}
+  if(G.ph==='aq'){G.n=Math.max(0,G.n-1);G.D=null;G.x=null;G.ph='wait'}
+  else if(DUEL_PH.includes(G.ph)||G.ph==='sv'){G.ph='vs';G.D.ready={};G.D.res=null;G.D.id=++G.did;G.x={where:G.set.where}}
  }else{G.hid=addPlayer(hostPid,cleanTxt(hostName,12)||'Kurucu').id}
  const timer=setInterval(tick,100);push();
  return {
@@ -2079,6 +2283,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
 const COLORS=['#ff6b6f','#22d9cb','#ffd23f','#b28dff','#5eaeff','#ff94d2','#8de369','#ffa352','#f4f1ff','#d6ad82','#ff6ae0','#7ae9ff'];
 const EMOS=['👏','😂','🔥','😱','🤡','❤️'];
+const ALLK=['bil','dy','yakin'],DUELK=['bil','yakin','ping','dy','rf'];
 const TYPES={
  bil:{ic:'⚡',name:'Bil Bakalım',short:'Aynı soru, ilk doğru kapar',uzak:['Soru ikinizin ekranında aynı anda açılır.','Doğruya ilk basan sayıyı alır; hız kendi telefonunda ölçülür.','Yanlış basan o soruda yanar. 2 sayı yapan kazanır.']},
  yakin:{ic:'🎯',name:'Kim Daha Yakın',short:'Sayıyı tahmin et',uzak:['İkiniz de kendi telefonunda tahmin yazıp ✓ ile kilitleyin.','Doğruya en yakın olan kazanır. Tam isabet 2 puan!','Rakip tahminini göremez. Eşitlikte hızlı olan alır.']},
@@ -2239,6 +2444,7 @@ async function startHost(name,resume){
   onSnapshot:snap=>{if(my!==token)return;store.host=snap;if(store.sess)store.sess.t=snap.t;persist()}});
  remember();
  if(store.set&&store.set.types&&(store.set.types.dy===undefined||store.set.types.rf===undefined)){store.set.types.dy=store.set.types.dy===undefined?1:store.set.types.dy;store.set.types.rf=store.set.types.rf===undefined?1:store.set.types.rf;persist()}
+ if(store.set&&store.sv!==2){store.sv=2;store.set.mode='all';if(store.set.types)store.set.types.sahne=0;store.set.catOff=[...new Set([...(store.set.catOff||[]),'Zihinden','Mantık','Emoji Atasözü','Hayat Tecrübesi'])];persist()}
  if(!resume&&store.set)S.engine.act(myPid,{a:'set',set:store.set});
  S.timer=setInterval(updateBanner,700);
 }
@@ -2364,11 +2570,11 @@ function showHome(opt={}){
 function showHow(){
  render(`<h2>Nasıl oynanır?</h2>
   <div class="how"><div class="e">🏠</div><div><b>Bir kişi oda kurar</b><p>Çıkan kodu ya da davet linkini arkadaşlarına yollar. 2–12 kişi.</p></div></div>
-  <div class="how"><div class="e">📱</div><div><b>Herkes kendi telefonunda</b><p>Her turda iki kişi kapışır, diğerleri izler, tahmin yapar, oy verir. Son düello çift puan.</p></div></div>
-  ${Object.values(TYPES).map(t=>`<div class="how"><div class="e">${t.ic}</div><div><b>${t.name}</b><p>${t.uzak.join(' ')}</p></div></div>`).join('')}
-  <div class="how"><div class="e">🔥</div><div><b>Bonuslar</b><p>3 galibiyet üst üste: +1 seri bonusu. Lideri ya da seri yapanı yenersen: +1 devirme. 🃏 Joker (maç başına 1 hak): kazanırsan ×2, kaybedersen −1.</p></div></div>
-  <div class="how"><div class="e">🔮</div><div><b>Seyirciysen de oynarsın</b><p>Kim kazanır diye bahis yap: her 3 doğruda +1 puan. Bil Bakalım ve Doğru mu Yanlış mı’da sen de cevapla, Kim Daha Yakın’da sayıyı tahmin et, Ping Pong’da kaç cevap süreceğini seç. Düellocuları geçersen “Seyirci Bilgesi” olursun.</p></div></div>
-  <p class="tip">Aynı ortamdaysanız lobiden “Aynı ortamda” seçin: Ping Pong ve Sahne yazmak yerine sesli oynanır.</p>
+  <div class="how"><div class="e">🏁</div><div><b>Herkes aynı anda yarışır</b><p>Her soru herkesin telefonuna birden gelir. Doğru bilene +1, doğrular arasında en hızlıya +1 daha, üst üste 3 doğruya ek bonus. Son soru çift puan.</p></div></div>
+  <div class="how"><div class="e">⚔️</div><div><b>İstersen düello modu</b><p>Kurucu lobiden seçer: her turda iki kişi kapışır, diğerleri izler, kimin kazanacağına bahis yapar.</p></div></div>
+  ${Object.entries(TYPES).filter(([k])=>k!=='sahne').map(([k,t])=>`<div class="how"><div class="e">${t.ic}</div><div><b>${t.name}</b><p>${t.uzak.join(' ')}</p></div></div>`).join('')}
+  <div class="how"><div class="e">🔥</div><div><b>Düello bonusları</b><p>3 galibiyet üst üste: +1 seri bonusu. Lideri ya da seri yapanı yenersen: +1 devirme. 🃏 Joker (maç başına 1 hak): kazanırsan ×2, kaybedersen −1.</p></div></div>
+  <div class="how"><div class="e">🔮</div><div><b>Düelloda seyirciysen de oynarsın</b><p>Kim kazanır diye bahis yap: her 3 doğruda +1 puan. Soruları sen de cevapla, düellocuları geçersen “Seyirci Bilgesi” olursun.</p></div></div>
   <button class="btn" data-do="back">Anladım</button>`,'',{back:()=>showHome()});
 }
 function showConnecting(text,code){
@@ -2403,9 +2609,9 @@ function showQR(back){
 }
 function showIntro(){
  showDialog(`<h2>Kapış! nasıl işler?</h2>
-  <div class="how"><div class="e">⚔️</div><div><b>Her turda iki kişi düello eder</b><p>Diğerleri izler.</p></div></div>
-  <div class="how"><div class="e">🔮</div><div><b>Seyirciysen sen de oynarsın</b><p>Kim kazanır diye bahis yap, soruları sen de cevapla.</p></div></div>
-  <div class="how"><div class="e">🏆</div><div><b>Son düello çift puan</b><p>En çok puanı toplayan gecenin şampiyonu olur.</p></div></div>
+  <div class="how"><div class="e">🏁</div><div><b>Herkes aynı anda yarışır</b><p>Her soru herkesin telefonuna birden gelir. Doğru bilene puan, en hızlıya bonus.</p></div></div>
+  <div class="how"><div class="e">🔥</div><div><b>Seri yap, puanı katla</b><p>Üst üste 3 doğru ek puan getirir. Son soru çift puan.</p></div></div>
+  <div class="how"><div class="e">⚔️</div><div><b>İstersen düello modu</b><p>Kurucu lobiden seçer: iki kişi kapışır, diğerleri izleyip bahis yapar.</p></div></div>
   <button class="btn" data-do="close">Anladım</button>`,{close:closeDialog});
 }
 const copyInvite=()=>{const c=S.room.code;copyText(hosted()?inviteLink(c):c,()=>toast('Kopyalandı ✔'))};
@@ -2414,10 +2620,10 @@ const copyInvite=()=>{const c=S.room.code;copyText(hosted()?inviteLink(c):c,()=>
 let ovBound=false,ovHandlers={};
 function openMenu(){
  if(!S||!S.V)return;
- const v=S.V,host=S.role==='host',inDuel=['vs','bil','yk','pg','dy','rf','sw','sp','sv'].includes(v.ph);
+ const v=S.V,host=S.role==='host',inDuel=['vs','bil','yk','pg','dy','rf','sw','sp','sv','aq'].includes(v.ph);
  showDialog(`<h2>Oda ${esc(S.room.code)}</h2>${shareRow(S.room.code)}
   <button class="btn" data-do="close">Oyuna dön</button>
-  ${host&&inDuel?'<button class="btn ghost" data-do="skip">⏭ Bu düelloyu atla</button>':''}
+  ${host&&inDuel?`<button class="btn ghost" data-do="skip">⏭ ${v.ph==='aq'?'Bu soruyu atla':'Bu düelloyu atla'}</button>`:''}
   ${host&&v.ph!=='lobby'?'<button class="btn ghost" data-do="lobby">Lobiye dön (puanlar sıfırlanır)</button>':''}
   <button class="btn ghost" data-do="mute">${store.mute?'🔇 Ses kapalı':'🔊 Ses açık'}</button>
   <button class="btn hot" data-do="quit">${host?'Odayı kapat':'Odadan ayrıl'}</button>`,{
@@ -2437,9 +2643,9 @@ function closeDialog(){ov.className='';ov.innerHTML=''}
 /* ================= DURUMA GÖRE EKRAN ================= */
 function paint(v){
  const me=meIn(v);if(!me)return;
- const key=v.ph+':'+(v.ph==='lobby'||v.ph==='wait'?'':v.d?v.d.id:'');
+ const key=v.ph+':'+(v.ph==='lobby'||v.ph==='wait'?'':v.d?v.d.id:v.ph==='aq'&&v.x?v.x.qn:'');
  if(key!==scr.key){
-  stopConfetti();if(v.ph!=='lobby')closeDialog();
+  stopConfetti();if(v.ph!=='lobby'&&!(v.ph==='aq'&&String(scr.key).startsWith('aq:')))closeDialog();
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   scr={key};Object.assign(scr,SCREENS[v.ph](v,me)||{});
  }
@@ -2454,10 +2660,10 @@ SCREENS.lobby=(v,me)=>{
   ${shareRow(code)}
   ${hosted()?'':'<p class="tip">Davet linki için oyunun bir siteden açılması gerekir.</p>'}
   <div class="lbl" data-cnt></div><div class="plist"></div>
-  ${host?`<div class="lbl">NASIL OYNUYORSUNUZ?</div>
-  <div class="seg two"><button data-do="where" data-v="uzak">🌍 Uzaktan<small>cevaplar yazılır</small></button><button data-do="where" data-v="yakin">🛋️ Aynı ortamda<small>sesli oynanır</small></button></div>
-  <div class="lbl">DÜELLO TÜRLERİ</div><div class="types">${Object.entries(TYPES).map(([k,t])=>`<button class="tc" data-do="type" data-v="${k}"><span class="e">${t.ic}</span><b>${t.name}</b><small>${t.short}</small></button>`).join('')}</div>
-  <div class="lbl">MAÇ UZUNLUĞU</div><div class="seg">${[[6,'Kısa'],[10,'Normal'],[16,'Uzun']].map(([n,l])=>`<button data-do="len" data-v="${n}">${n} düello<small>${l}</small></button>`).join('')}</div>
+  ${host?`<div class="lbl">OYUN ŞEKLİ</div>
+  <div class="seg two"><button data-do="mode" data-v="all">🏁 Herkes yarışsın<small>aynı soru, hepsi aynı anda</small></button><button data-do="mode" data-v="duel">⚔️ Düello<small>ikişer kişi kapışır</small></button></div>
+  <div class="lbl" data-tl>SORU TÜRLERİ</div><div class="types">${Object.entries(TYPES).filter(([k])=>k!=='sahne').map(([k,t])=>`<button class="tc" data-do="type" data-v="${k}"><span class="e">${t.ic}</span><b>${t.name}</b><small>${t.short}</small></button>`).join('')}</div>
+  <div class="lbl">MAÇ UZUNLUĞU</div><div class="seg">${[[6,'Kısa'],[10,'Normal'],[16,'Uzun']].map(([n,l])=>`<button data-do="len" data-v="${n}"><span data-lu>${n}</span><small>${l}</small></button>`).join('')}</div>
   <div class="lbl">EK AYARLAR</div>
   <div class="seg two"><button data-do="teamsw">🔴🔵 Takım modu<small data-tsw></small></button><button data-do="cats">📚 Kategoriler<small data-csw></small></button></div>
   <button class="btn ghost small gone" data-do="shuffleTeams">🔀 Takımları karıştır</button>`:'<div class="detail" data-set></div>'}
@@ -2469,9 +2675,9 @@ SCREENS.lobby=(v,me)=>{
   teamsw:()=>change(x=>x.teams=x.teams?0:1),
   shuffleTeams:()=>{sfx.key();act('teams')},
   cats:()=>showCats(change),
-  where:el=>change(x=>x.where=el.dataset.v),
+  mode:el=>change(x=>x.mode=el.dataset.v),
   len:el=>change(x=>x.len=+el.dataset.v),
-  type:el=>{if(el.classList.contains('na')){toast('Oylamalı “Sahne” için 3+ kişi lazım');return}change(x=>x.types[el.dataset.v]=x.types[el.dataset.v]?0:1)},
+  type:el=>change(x=>x.types[el.dataset.v]=x.types[el.dataset.v]?0:1),
   start:()=>act('start'),
   kick:el=>{const p=S.V.pl.find(p=>p.id===el.dataset.v);if(!p)return;showDialog(`<h2>${esc(p.n)} çıkarılsın mı?</h2><button class="btn hot" data-do="yes">Evet, çıkar</button><button class="btn ghost" data-do="no">Vazgeç</button>`,{yes:()=>{closeDialog();act('kick',{who:p.id})},no:closeDialog})},
  });
@@ -2483,18 +2689,20 @@ SCREENS.lobby=(v,me)=>{
   if(v.pl.length>count)sfx.pass();count=v.pl.length;
   setT($('[data-cnt]',s),`OYUNCULAR (${v.pl.length})`);
   setH($('.plist',s),v.pl.map(p=>{const kick=host&&p.id!==v.hid,tag=kick?'button':'span';return `<${tag} class="pl ${p.on?'':'off'} ${p.pid===myPid?'me':''}" style="--pc:${COLORS[p.c]}" ${kick?`data-do="kick" data-v="${p.id}"`:''}><span>${p.id===v.hid?'👑 ':''}${tdot(v,p)}${esc(p.n)}</span>${kick?'<i>✕</i>':''}</${tag}>`}).join(''));
-  const set=v.set,active=Object.keys(TYPES).filter(k=>set.types[k]&&(k!=='sahne'||n>=3));
+  const set=v.set,all=set.mode!=='duel',avail=all?ALLK:DUELK,active=avail.filter(k=>set.types[k]);
   if(host){
-   $$('[data-do="where"]',s).forEach(b=>b.classList.toggle('on',b.dataset.v===set.where));
+   $$('[data-do="mode"]',s).forEach(b=>b.classList.toggle('on',b.dataset.v===(all?'all':'duel')));
    $$('[data-do="len"]',s).forEach(b=>b.classList.toggle('on',+b.dataset.v===set.len));
-   $$('.tc',s).forEach(b=>{const k=b.dataset.v,na=k==='sahne'&&n<3;b.className='tc'+(na?' na':set.types[k]?' on':'')});
+   $$('[data-lu]',s).forEach(b=>setT(b,b.parentElement.dataset.v+(all?' soru':' düello')));
+   setT($('[data-tl]',s),all?'SORU TÜRLERİ':'DÜELLO TÜRLERİ');
+   $$('.tc',s).forEach(b=>{const k=b.dataset.v;b.className='tc'+(avail.includes(k)?(set.types[k]?' on':''):' gone')});
    $('[data-do="start"]',s).disabled=n<2||!active.length;
    const nc=catCount(set);
    setT($('[data-tsw]',s),set.teams?'Açık':'Kapalı');$('[data-do="teamsw"]',s).classList.toggle('on',!!set.teams);
    setT($('[data-csw]',s),nc[0]===nc[1]?'Hepsi açık':nc[0]+'/'+nc[1]+' açık');$('[data-do="cats"]',s).classList.toggle('on',nc[0]<nc[1]);
    $('[data-do="shuffleTeams"]',s).classList.toggle('gone',!set.teams);
-  }else{const nc=catCount(set);setH($('[data-set]',s),`<p><b>${set.where==='yakin'?'🛋️ Aynı ortamda':'🌍 Uzaktan'}</b> · <b>${set.len} düello</b></p><p>${Object.keys(TYPES).filter(k=>set.types[k]).map(k=>TYPES[k].ic+' '+TYPES[k].name).join(' · ')}</p>${set.teams?'<p>🔴🔵 <b>Takım modu açık</b></p>':''}${nc[0]<nc[1]?`<p>📚 ${nc[0]}/${nc[1]} kategori açık</p>`:''}`)}
-  setT($('[data-hint]',s),n<2?'Arkadaşların bekleniyor… En az 2 kişi lazım.':host?(!active.length?'En az bir uygun düello türü seç.':n<3?'3. kişi gelirse seyirci oylaması da açılır.':'Herkes geldiyse başlat!'):'Kurucu başlatınca oyun açılacak… ⏳');
+  }else{const nc=catCount(set);setH($('[data-set]',s),`<p><b>${all?'🏁 Herkes yarışsın':'⚔️ Düello'}</b> · <b>${set.len} ${all?'soru':'düello'}</b></p><p>${avail.filter(k=>set.types[k]).map(k=>TYPES[k].ic+' '+TYPES[k].name).join(' · ')}</p>${set.teams?'<p>🔴🔵 <b>Takım modu açık</b></p>':''}${nc[0]<nc[1]?`<p>📚 ${nc[0]}/${nc[1]} kategori açık</p>`:''}`)}
+  setT($('[data-hint]',s),n<2?'Arkadaşların bekleniyor… En az 2 kişi lazım.':host?(!active.length?'En az bir soru türü seç.':all?(n<3?'Herkes aynı anda oynar, 2 kişiyle de olur. Daha fazlası daha eğlenceli!':'Herkes geldiyse başlat!'):'Herkes geldiyse başlat!'):'Kurucu başlatınca oyun açılacak… ⏳');
  }};
 };
 
@@ -2965,6 +3173,128 @@ function bonusChips(v){
  if(r.jk&&r.jk.l){const L=P(v,r.w===d.a?d.b:d.a);c.push(`<span class="bc lj">🃏 ${esc(L.n)} jokerle yandı −1</span>`)}
  return c.join('');
 }
+/* ---- Herkes Yarışsın: hepsi aynı anda ---- */
+const AKN={bil:'⚡ Bil Bakalım',dy:'⚖️ Doğru mu Yanlış mı',yakin:'🎯 Kim Daha Yakın'},ALIMIT={bil:16000,dy:10000,yakin:25000};
+SCREENS.aq=(v,me)=>{
+ const x0=v.x,kind=x0.kind,host=S.role==='host';
+ const lab=c=>c?'✅ DOĞRU':'❌ YANLIŞ';
+ const padHTML=`<div data-pad><div class="disp" style="--pc:${col(v,me.id)}"><span class="num">?</span><span class="unit">${esc(x0.unit||'')}</span></div><div class="pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k=>`<button class="key ${k==='✓'?'ok':k==='⌫'?'del':''}" data-tap="key" data-k="${k}">${k}</button>`).join('')}</div></div>`;
+ const body=kind==='bil'?`<div class="opts hide">${[0,1,2,3].map(i=>`<button class="opt" data-tap="opt" data-i="${i}" disabled></button>`).join('')}</div>`
+  :kind==='dy'?`<div class="dybtns hide">${[1,0].map(c=>`<button class="dyb ${c?'t':'f'}" data-tap="dy" data-c="${c}" disabled>${lab(c)}</button>`).join('')}</div>`
+  :padHTML;
+ const s=render(`${head(`<span class="chip">Soru ${x0.qn}/${v.len}</span><span class="chip">${AKN[kind]}</span>${x0.final?'<span class="chip hot">🔥 FİNAL ×2</span>':''}`)}
+  <div class="aw" data-aw></div>
+  <div class="tbar"><i></i></div>
+  <div class="qbox"><div class="qcat"></div><div class="qtext"></div></div>
+  ${body}
+  <div class="status"></div>
+  <div data-board></div>
+  <div class="nx" data-nx></div>
+  ${host?'<button class="btn ghost small gone" data-do="anext">Hemen devam ▶</button>':''}
+  ${emoBar()}`,'aq '+(kind==='yakin'?'yk':kind),{
+  opt:el=>{if(S.V.x.sub!=='q'||locked)return;picked=+el.dataset.i;lockIn({i:picked})},
+  dy:el=>{if(S.V.x.sub!=='q'||locked)return;picked=+el.dataset.c;lockIn({c:picked})},
+  key:el=>{
+   const x=S.V.x,k=el.dataset.k;if(x.sub!=='q'||locked)return;
+   if(k==='✓'){if(typed!=='')lockIn({v:Number(typed)});return}
+   if(k==='⌫')typed=typed.slice(0,-1);else if(typed.length<9)typed=typed==='0'?k:typed+k;
+   sfx.key();$('.num',s).textContent=typed===''?'?':fmtNum(typed,x.yr);
+  },
+  anext:()=>act('anext'),
+ });
+ const bar=$('.tbar i',s),qt=$('.qtext',s),cat=$('.qcat',s),status=$('.status',s),aw=$('[data-aw]',s),bd=$('[data-board]',s),nx=$('[data-nx]',s);
+ const box=$('.opts,.dybtns',s),btns=$$('.opt,.dyb',s),padEl=$('[data-pad]',s),nextBtn=$('[data-do="anext"]',s);
+ let cur='',picked=null,typed='',locked=false,shownAt=0,lastN=0,lastSec=99,told={};
+ const once=(k,f)=>{if(!told[k]){told[k]=1;f()}};
+ const done0=()=>{const x=S.V.x;return !!(x.done&&x.done[me.id])};
+ function lockIn(payload){
+  const x=S.V.x;if(x.sub!=='q'||locked)return;
+  locked=true;sfx.lock();vib(25);
+  act('aans',{qn:x.qn,rt:Math.round(performance.now()-shownAt),...payload});paintA(S.V);
+ }
+ function whoPick(v,x,test){
+  const ids=v.pl.filter(p=>x.res[p.id]&&test(x.res[p.id])).map(p=>p.id);if(!ids.length)return '';
+  return `<div class="who2">${ids.slice(0,3).map(id=>`<s style="--pc:${col(v,id)}">${esc(P(v,id).n)}</s>`).join('')}${ids.length>3?`<s style="--pc:#b0a9d6">+${ids.length-3}</s>`:''}</div>`;
+ }
+ function miniBoard(v,x){
+  const L=ranked(v),show=L.map((p,i)=>i).slice(0,5),mi=L.findIndex(p=>p.id===me.id);if(mi>4)show.push(mi);
+  return `<div class="lbl">PUAN DURUMU</div><ol class="board aqb">${show.map(k=>{
+   const p=L[k],r=x.res[p.id]||{},d=r.d||0;
+   const sub=kind==='yakin'?(r.none?'⏰ cevap yok':`${fmtNum(r.v,x.yr)}${r.hit?' 🎯':''}`):(r.none?'⏰ cevap yok':r.ok?(x.fast===p.id?'⚡ en hızlı':'✅ doğru'):'❌ yanlış')+(r.st>=3?` · 🔥${r.st} üst üste`:'');
+   return `<li class="${p.id===me.id?'me':''} ${p.on?'':'off'} ${d>0?'hit':''}" style="--pc:${COLORS[p.c]};--i:${k}"><span class="r">${rankNo(L,k)}</span><span class="n">${tdot(v,p)}${esc(p.n)}<small>${sub}</small></span>${d?`<span class="dl p">+${d}</span>`:''}<span class="s">${p.s}</span></li>`}).join('')}</ol>`;
+ }
+ function paintA(v){
+  const x=v.x;
+  if(x.sub==='q'&&cur===''&&done0()){locked=true}
+  if(x.sub==='rev')setH(aw,'');
+  else setH(aw,v.pl.filter(p=>p.on||(x.done&&x.done[p.id])).map(p=>`<span class="${x.done&&x.done[p.id]?'y':''}" style="--pc:${COLORS[p.c]}">${tdot(v,p)}${esc(p.n)}</span>`).join(''));
+  if(x.sub!==cur){
+   const first=cur==='';cur=x.sub;
+   cat.textContent=x.cat.toLocaleUpperCase('tr');
+   if(cur==='count'){qt.className='qtext count';qt.textContent='';lastN=0}
+   else{
+    qt.className='qtext'+(x.q.length>60?' long':'');qt.textContent=x.q;
+    if(kind==='bil')btns.forEach((b,i)=>setH(b,esc(x.opts[i])));
+    if(cur==='q'){if(first&&done0()){/* sayfa yenilendi */}else{shownAt=performance.now()}sfx.go()}
+   }
+  }
+  nextBtn&&nextBtn.classList.toggle('gone',x.sub!=='rev');
+  const mine=x.res&&x.res[me.id];
+  if(x.sub==='count'){
+   if(box)box.className=box.className.split(' ')[0]+' hide';
+   if(padEl)$('.pad',s).classList.add('locked');
+   setH(status,x.qn===1?'Hazır ol! Herkese aynı anda gelecek':'Sıradaki soru…');setH(bd,'');return;
+  }
+  if(x.sub==='q'){
+   const lk=locked||done0();
+   if(box)box.className=box.className.split(' ')[0];
+   if(kind==='bil')btns.forEach((b,i)=>{b.className='opt'+(picked===i?' pend':'');b.disabled=lk});
+   else if(kind==='dy')btns.forEach(b=>{const c=+b.dataset.c;b.className='dyb '+(c?'t':'f')+(picked===c?' pend':'');b.disabled=lk});
+   else $('.pad',s).classList.toggle('locked',lk);
+   const on=v.pl.filter(p=>p.on).length;
+   setH(status,(lk?'🔒 Cevabın kilitlendi':kind==='bil'?'Doğru şıkka bas!':kind==='dy'?'Doğru mu, yanlış mı?':'Sayıyı tahmin et, ✓’ye bas')+`<small>${x.sn||0}/${on} kişi cevapladı</small>`);
+   setH(bd,'');
+  }else if(x.sub==='rev'){
+   if(box)box.className=box.className.split(' ')[0];
+   if(padEl)padEl.classList.add('gone');
+   if(kind==='bil'){
+    btns.forEach((b,i)=>{
+     const mineBad=picked===i&&i!==x.ok;
+     b.className='opt'+(i===x.ok?' good':mineBad?' bad':'');b.disabled=true;
+     setH(b,esc(x.opts[i])+whoPick(v,x,r=>r.i===i));
+    });
+   }else if(kind==='dy'){
+    btns.forEach(b=>{const c=+b.dataset.c;b.className='dyb '+(c?'t':'f')+(c===x.ok?' good':' dim');b.disabled=true;setH(b,lab(c)+whoPick(v,x,r=>r.c===c))});
+   }else{qt.className='qtext';qt.textContent=`Cevap: ${fmtNum(x.num,x.yr)} ${x.unit||''}`}
+   let h,sm='';
+   if(!mine||mine.none)h='⏰ Süre doldu, cevap vermedin';
+   else if(kind==='yakin'){
+    h=mine.hit?`🎯 En yakın sensin! +${mine.d}`:mine.d>0?`👍 Fena değil +${mine.d}`:'Bu sefer olmadı';
+    sm=`Tahminin: ${fmtNum(mine.v,x.yr)} · fark ${fmtNum(mine.df,x.yr)}`;
+   }else{
+    h=mine.ok?`✅ Bildin! +${mine.d}`:'❌ Bilemedin';
+    if(mine.ok&&x.fast===me.id)sm='⚡ En hızlı sendin';
+    else if(mine.ok&&x.fast)sm=`⚡ En hızlı ${esc(P(v,x.fast).n)}`;
+    if(mine.ok&&mine.st>=3)sm=(sm?sm+' · ':'')+`🔥 ${mine.st} üst üste`;
+    if(x.note)sm=(sm?sm+'<br>':'')+esc(x.note);
+   }
+   setH(status,h+(sm?`<small>${sm}</small>`:''));
+   setH(bd,miniBoard(v,x));
+   once('rev',()=>{if(mine&&!mine.none&&(kind==='yakin'?mine.d>0:mine.ok)){sfx.right();vib(50)}else if(mine&&!mine.none)sfx.buzz();else sfx.pass()});
+  }
+ }
+ return {up:paintA,tick(){
+  const x=S.V.x;if(!x)return;const r=remain();
+  bar.style.width=(x.sub==='q'?Math.min(100,r/(ALIMIT[kind]/100)):x.sub==='count'?100:0)+'%';
+  if(x.sub==='count'){const n=Math.min(3,Math.ceil(r/(x.qn===1?930:560)));if(n>0&&n!==lastN){lastN=n;qt.textContent=n;qt.className='qtext count';sfx.tick()}}
+  if(x.sub==='q'){
+   const sec=Math.ceil(r/1000);if(sec<=5&&sec>0&&sec!==lastSec){lastSec=sec;sfx.tick()}
+   if(kind==='yakin'&&!locked&&!done0()&&r<=200&&typed!=='')lockIn({v:Number(typed)});
+  }
+  setT(nx,x.sub==='rev'?(x.qn>=S.V.len?'Sonuçlar birazdan…':`Sıradaki soru ${Math.ceil(r/1000)} sn sonra`):'');
+ }};
+};
+
 function specLine(v,me){
  const t=v.d.res.detail;if(!t)return '';
  const isSpec=!isDuelist(v,me.id);
@@ -3012,7 +3342,8 @@ const titleOf=p=>{const w=Object.entries(p.wins).sort((a,b)=>b[1]-a[1])[0];retur
 function awards(v){
  const A=[],pl=v.pl;
  const uniq=(key,min,sel)=>{const L=pl.filter(p=>sel?sel(p):true);if(!L.length)return null;const m=Math.max(...L.map(key));if(m<min)return null;const w=L.filter(p=>key(p)===m);return w.length===1?w[0]:null};
- let p=uniq(x=>x.bs,3);if(p)A.push({id:p.id,ic:'🔥',t:'Seri Katili',d:`${p.bs} galibiyet üst üste`});
+ let p=uniq(x=>x.bs,3);if(p)A.push({id:p.id,ic:'🔥',t:'Seri Katili',d:`${p.bs} ${v.set.mode==='duel'?'galibiyet':'doğru'} üst üste`});
+ if(v.set.mode!=='duel'){p=uniq(x=>x.ok,3);if(p)A.push({id:p.id,ic:'🧠',t:'Genel Kültür Ustası',d:`${p.ok} soruyu bildi`});p=uniq(x=>x.fast,2);if(p)A.push({id:p.id,ic:'🏎️',t:'Hız Canavarı',d:`${p.fast} soruda en hızlı doğruyu verdi`})}
  const f=pl.filter(x=>x.rtn>=2&&x.rt>0).sort((a,b)=>a.rt-b.rt);
  if(f.length&&(f.length===1||f[0].rt<f[1].rt))A.push({id:f[0].id,ic:'⚡',t:'Şimşek',d:`ortalama ${(f[0].rt/1000).toFixed(1)} sn’de bildi`});
  const rfL=pl.filter(x=>x.rfb>0).sort((a,b)=>a.rfb-b.rfb);
@@ -3036,7 +3367,8 @@ function podiumHTML(v,L){
 function statsHTML(v){
  const L=ranked(v);if(L.length<2||!v.n)return '';
  const win=p=>Object.values(p.wins).reduce((a,b)=>a+b,0);
- const cols=[['🎮','Düello',p=>p.plays],['🏆','Galibiyet',win],['🔥','En uzun seri',p=>p.bs],['🔮','Doğru tahmin',p=>p.oracle],['🧠','Seyirci bilgisi',p=>p.fan],['❤️','Aldığı oy',p=>p.votes]].filter(c=>L.some(p=>c[2](p)>0));
+ const all=v.set.mode!=='duel';
+ const cols=(all?[['✅','Doğru cevap',p=>p.ok],['⚡','En hızlı doğru',p=>p.fast],['🔥','En uzun seri',p=>p.bs]]:[['🎮','Düello',p=>p.plays],['🏆','Galibiyet',win],['🔥','En uzun seri',p=>p.bs],['🔮','Doğru tahmin',p=>p.oracle],['🧠','Seyirci bilgisi',p=>p.fan],['❤️','Aldığı oy',p=>p.votes]]).filter(c=>L.some(p=>c[2](p)>0));
  if(!cols.length)return '';
  const best=cols.map(c=>Math.max(...L.map(p=>c[2](p))));
  return `<div class="lbl">MAÇ ÖZETİ</div><div class="stats"><table><thead><tr><th></th>${cols.map(c=>`<th title="${c[1]}">${c[0]}</th>`).join('')}</tr></thead><tbody>${L.map(p=>`<tr class="${p.pid===myPid?'me':''} ${p.on?'':'off'}" style="--pc:${COLORS[p.c]}"><td class="n">${esc(p.n)}</td>${cols.map((c,i)=>{const x=c[2](p);return `<td class="${x>0&&x===best[i]?'top':''}">${x||'·'}</td>`}).join('')}</tr>`).join('')}</tbody></table><small>${cols.map(c=>`${c[0]} ${c[1]}`).join(' · ')}</small></div>`;
@@ -3054,7 +3386,7 @@ function cardBlob(v){
   const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#2a1a5e');bg.addColorStop(1,'#120b2b');g.fillStyle=bg;g.fillRect(0,0,W,H);
   g.globalAlpha=.07;for(let i=0;i<14;i++){g.fillStyle=COLORS[i%8];g.beginPath();g.arc((i*197)%W,(i*263)%H,60+(i%4)*34,0,7);g.fill()}g.globalAlpha=1;
   g.textAlign='center';g.fillStyle='#ffd23f';g.font=F(900,76);g.fillText('KAPIŞ!',W/2,140);
-  g.fillStyle='#b9aee6';g.font=F(500,34);g.fillText(v.set.teams?`${TD[0]} ${teamTot(v)[0]} – ${teamTot(v)[1]} ${TD[1]} · ${v.n} düello`:`${v.pl.length} kişi · ${v.n} düello`,W/2,196);
+  g.fillStyle='#b9aee6';g.font=F(500,34);g.fillText(v.set.teams?`${TD[0]} ${teamTot(v)[0]} – ${teamTot(v)[1]} ${TD[1]} · ${v.n} düello`:`${v.pl.length} kişi · ${v.n} ${v.set.mode==='duel'?'düello':'soru'}`,W/2,196);
   const champs=L.filter(p=>p.s===L[0].s);
   g.font=F(400,150);g.fillText(champs.length>1?'🤝':'👑',W/2,370);
   g.fillStyle='#fff';g.font=F(900,84);
