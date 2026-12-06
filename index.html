@@ -168,6 +168,7 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .pcat{text-align:center}
 .pcat small{display:block;font-size:11px;font-weight:700;color:var(--yellow);letter-spacing:1px}
 .pcat b{display:block;font-size:20px;font-weight:900;line-height:1.2}
+.pcat em{display:block;font-style:normal;font-size:12px;font-weight:600;opacity:.7;margin-top:2px}
 .clocks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .ck{min-width:0;border-radius:16px;padding:7px;text-align:center;background:var(--panel);border:3px solid var(--pc);opacity:.55}
 .ck.act{background:var(--pc);color:#140f2b;opacity:1}
@@ -466,21 +467,31 @@ const YAKIN = [
  ['Erzurum’un plaka kodu kaç?',25,'plaka'],
 ];
 
-// ping: kategoriler
+// ping: sadece cevabı tartışmasız, kapalı listeli kategoriler. Her liste "|" ile ayrılır, "=" ile yazılanlar aynı cevabın diğer yazılışlarıdır.
+const GEO = {
+ il: 'Adana|Adıyaman|Afyonkarahisar=Afyon|Ağrı|Aksaray|Amasya|Ankara|Antalya|Ardahan|Artvin|Aydın|Balıkesir|Bartın|Batman|Bayburt|Bilecik|Bingöl|Bitlis|Bolu|Burdur|Bursa|Çanakkale|Çankırı|Çorum|Denizli|Diyarbakır|Düzce|Edirne|Elazığ|Erzincan|Erzurum|Eskişehir|Gaziantep=Antep|Giresun|Gümüşhane|Hakkari|Hatay|Iğdır|Isparta|İstanbul|İzmir|Kahramanmaraş=Maraş|Karabük|Karaman|Kars|Kastamonu|Kayseri|Kırıkkale|Kırklareli|Kırşehir|Kilis|Kocaeli|Konya|Kütahya|Malatya|Manisa|Mardin|Mersin|Muğla|Muş|Nevşehir|Niğde|Ordu|Osmaniye|Rize|Sakarya|Samsun|Siirt|Sinop|Sivas|Şanlıurfa=Urfa|Şırnak|Tekirdağ|Tokat|Trabzon|Tunceli|Uşak|Van|Yalova|Yozgat|Zonguldak',
+ ilce: 'Adalar|Arnavutköy|Ataşehir|Avcılar|Bağcılar|Bahçelievler|Bakırköy|Başakşehir|Bayrampaşa|Beşiktaş|Beykoz|Beylikdüzü|Beyoğlu|Büyükçekmece|Çatalca|Çekmeköy|Esenler|Esenyurt|Eyüpsultan=Eyüp|Fatih|Gaziosmanpaşa|Güngören|Kadıköy|Kağıthane|Kartal|Küçükçekmece|Maltepe|Pendik|Sancaktepe|Sarıyer|Silivri|Sultanbeyli|Sultangazi|Şile|Şişli|Tuzla|Ümraniye|Üsküdar|Zeytinburnu',
+ ulke: 'Afganistan|Almanya|Amerika Birleşik Devletleri=ABD=Amerika|Andorra|Angola|Antigua ve Barbuda|Arjantin|Arnavutluk|Avustralya|Avusturya|Azerbaycan|Bahamalar|Bahreyn|Bangladeş|Barbados|Belarus=Beyaz Rusya|Belçika|Belize|Benin|Bhutan=Butan|Birleşik Arap Emirlikleri=BAE|Birleşik Krallık=İngiltere=Büyük Britanya|Bolivya|Bosna-Hersek=Bosna|Botsvana|Brezilya|Brunei|Bulgaristan|Burkina Faso|Burundi|Cezayir|Cibuti|Çad|Çekya=Çek Cumhuriyeti|Çin|Danimarka|Demokratik Kongo Cumhuriyeti=Demokratik Kongo=Kongo Demokratik Cumhuriyeti|Doğu Timor|Dominika|Dominik Cumhuriyeti|Ekvador|Ekvator Ginesi|El Salvador|Endonezya|Eritre|Ermenistan|Esvatini=Svaziland|Estonya|Etiyopya|Fas|Fiji|Fildişi Sahili|Filipinler|Filistin|Finlandiya|Fransa|Gabon|Gambiya|Gana|Gine|Gine-Bissau|Grenada|Guatemala|Guyana|Güney Afrika|Güney Kore|Güney Sudan|Gürcistan|Haiti|Hindistan|Hırvatistan|Hollanda|Honduras|Irak|İran|İrlanda|İspanya|İsrail|İsveç|İsviçre|İtalya|İzlanda|Jamaika|Japonya|Kamboçya|Kamerun|Kanada|Karadağ|Katar|Kazakistan|Kenya|Kırgızistan|Kıbrıs=Güney Kıbrıs|Kiribati|Kolombiya|Komorlar|Kongo=Kongo Cumhuriyeti|Kosova|Kosta Rika|Kuveyt|Kuzey Kıbrıs=KKTC|Kuzey Kore|Kuzey Makedonya=Makedonya|Küba|Laos|Lesotho|Letonya|Liberya|Libya|Lihtenştayn|Litvanya|Lübnan|Lüksemburg|Macaristan|Madagaskar|Malavi|Maldivler|Malezya|Mali|Malta|Marshall Adaları|Mauritius|Meksika|Mikronezya|Moğolistan|Moldova|Monako|Moritanya|Mozambik|Mısır|Myanmar=Burma|Namibya|Nauru|Nepal|Nijer|Nijerya|Nikaragua|Norveç|Orta Afrika Cumhuriyeti|Özbekistan|Pakistan|Palau|Panama|Papua Yeni Gine|Paraguay|Peru|Polonya|Portekiz|Romanya|Ruanda|Rusya|Saint Kitts ve Nevis|Saint Lucia|Saint Vincent ve Grenadinler|Samoa|San Marino|Sao Tome ve Principe|Senegal|Seyşeller|Sierra Leone|Singapur|Slovakya|Slovenya|Solomon Adaları|Somali|Sri Lanka|Sudan|Surinam|Suriye|Suudi Arabistan|Sırbistan|Şili|Tacikistan|Tanzanya|Tayland|Tayvan|Togo|Tonga|Trinidad ve Tobago|Tunus|Tuvalu|Türkiye|Türkmenistan|Uganda|Ukrayna|Umman|Uruguay|Ürdün|Vanuatu|Vatikan|Venezuela|Vietnam|Yemen|Yeni Zelanda|Yeşil Burun Adaları=Yeşilburun|Yunanistan|Zambiya|Zimbabve',
+ avrupa: 'Almanya|Andorra|Arnavutluk|Avusturya|Azerbaycan|Belarus=Beyaz Rusya|Belçika|Birleşik Krallık=İngiltere=Büyük Britanya|Bosna-Hersek=Bosna|Bulgaristan|Çekya=Çek Cumhuriyeti|Danimarka|Ermenistan|Estonya|Finlandiya|Fransa|Gürcistan|Hırvatistan|Hollanda|İrlanda|İspanya|İsveç|İsviçre|İtalya|İzlanda|Kazakistan|Kıbrıs=Güney Kıbrıs|Karadağ|Kosova|Kuzey Makedonya=Makedonya|Letonya|Lihtenştayn|Litvanya|Lüksemburg|Macaristan|Malta|Moldova|Monako|Norveç|Polonya|Portekiz|Romanya|Rusya|San Marino|Sırbistan|Slovakya|Slovenya|Türkiye|Ukrayna|Vatikan|Yunanistan',
+ afrika: 'Angola|Benin|Botsvana|Burkina Faso|Burundi|Cezayir|Cibuti|Çad|Demokratik Kongo Cumhuriyeti=Demokratik Kongo=Kongo Demokratik Cumhuriyeti|Ekvator Ginesi|Eritre|Esvatini=Svaziland|Etiyopya|Fas|Fildişi Sahili|Gabon|Gambiya|Gana|Gine|Gine-Bissau|Güney Afrika|Güney Sudan|Kamerun|Kenya|Komorlar|Kongo=Kongo Cumhuriyeti|Lesotho|Liberya|Libya|Madagaskar|Malavi|Mali|Mauritius|Moritanya|Mozambik|Mısır|Namibya|Nijer|Nijerya|Orta Afrika Cumhuriyeti|Ruanda|Sao Tome ve Principe|Senegal|Seyşeller|Sierra Leone|Somali|Sudan|Tanzanya|Togo|Tunus|Uganda|Yeşil Burun Adaları=Yeşilburun|Zambiya|Zimbabve',
+ baskent: 'Abu Dabi=Abu Dhabi|Abuja|Accra=Akra|Addis Ababa=Addis Abeba|Amman|Amsterdam|Andorra la Vella|Ankara|Antananarivo|Apia|Aşkabat=Ashgabat|Asmara|Astana=Nur-Sultan|Asunción|Atina=Athens|Bağdat=Baghdad|Bakü=Baku|Bamako|Bandar Seri Begawan|Bangkok|Bangui|Banjul|Basseterre|Belgrad=Belgrade|Belmopan|Berlin|Bern|Beyrut=Beirut|Bişkek=Bishkek|Bissau|Bloemfontein|Bogota|Brasilia|Bratislava|Brazzaville|Bridgetown|Brüksel=Brussels|Budapeşte=Budapest|Buenos Aires|Bujumbura|Bükreş=Bucharest|Cakarta=Jakarta|Canberra|Cape Town=Kap Kenti|Caracas=Karakas|Castries|Cezayir=Algiers|Colombo|Conakry=Konakri|Cotonou|Dakar|Dakka=Dhaka|Darüsselam=Dar es Salaam|Dili|Dodoma|Doha|Dublin|Duşanbe=Dushanbe|Erivan=Yerevan|Freetown|Funafuti|Gaborone|Georgetown|Gitega|Guatemala=Guatemala City|Hanoi|Harare|Havana|Helsinki|Honiara|İslamabad=Islamabad|Juba|Kabil=Kabul|Kahire=Cairo|Kampala|Katmandu=Kathmandu|Kiev=Kyiv=Kyev|Kigali|Kingston|Kingstown|Kinşasa=Kinshasa|Kişinev=Chisinau|Kopenhag=Copenhagen|Kuala Lumpur|Kudüs=Jerusalem|Kuveyt=Kuwait City|La Paz|Lefkoşa=Nicosia|Libreville|Lilongwe|Lima|Lizbon=Lisbon|Ljubljana|Lomé=Lome|Londra=London|Luanda|Lusaka|Lüksemburg=Luxembourg|Madrid|Majuro|Malabo|Malé=Male|Manama|Managua|Manila|Maputo|Maseru|Maskat=Muscat|Mbabane|Mexico City=Meksiko|Minsk|Mogadişu=Mogadishu|Monako=Monaco|Monrovia|Montevideo|Moroni|Moskova=Moscow|Nairobi|Nassau|Naypyidaw|NDjamena=Njamena|Niamey|Nouakchott|Nukualofa|Oslo|Ottawa|Ouagadougou|Palikir|Panama=Panama City|Paramaribo|Paris|Pekin=Beijing|Phnom Penh|Podgorica|Port Louis|Port Moresby|Port Vila|Port of Spain|Port-au-Prince|Porto-Novo|Prag=Prague|Praia|Pretoria|Priştine=Pristina|Pyongyang|Quito|Rabat|Reykjavik|Riga|Riyad=Riyadh|Roma=Rome|Roseau|Saint George’s=St George’s|Saint John’s=St John’s|San José=San Jose|San Marino|San Salvador|Sana=Sanaa|Santiago|Santo Domingo|Sao Tome|Saraybosna=Sarajevo|Seul=Seoul|Singapur=Singapore|Sofya=Sofia|Stockholm=Stokholm|Sucre|Suva|Şam=Damascus|Taipei|Tallinn|Tarawa|Taşkent=Tashkent|Tahran=Tehran|Tegucigalpa|Tel Aviv|Thimphu=Timbu|Tiflis=Tbilisi|Tiran=Tirana|Tokyo=Tokio|Trablus=Tripoli|Tunus=Tunis|Ulan Batur=Ulaanbaatar|Üsküp=Skopje|Vaduz|Valletta|Vatikan|Varşova=Warsaw|Victoria|Viyana=Vienna|Vientiane|Vilnius|Washington=Washington DC|Wellington|Windhoek|Yamoussoukro=Abidjan|Yaren|Yaoundé=Yaounde|Yeni Delhi=New Delhi=Delhi|Zagreb|Hartum=Khartoum|Lobamba|Melekeok=Ngerulmud|Putrajaya',
+};
+// k: liste, L: sadece bu harfle başlayanlar (ilk harf ve cevaplar harf duyarsız)
 const PING = [
- 'Türkiye’den il isimleri','Türk dizileri','Meyveler','Sebzeler','Futbol takımları','Araba markaları',
- 'Mutfakta bulunan şeyler','Hayvanlar (K harfiyle)','Dünya başkentleri','Dondurma çeşitleri',
- 'Kahvaltı sofrasında olanlar','Yeşil renkli şeyler','Meslekler','Türk yemekleri','Tatlılar',
- 'Çizgi film karakterleri','Spor dalları','Müzik aletleri','Deniz canlıları','Okul çantasında olanlar',
- 'İstanbul’un ilçeleri','Telefondaki uygulamalar','Bayramda yapılan şeyler','Ülkeler (A harfiyle)',
- 'Kız isimleri (E harfiyle)','Erkek isimleri (M harfiyle)','Piknikte götürülenler','Kışın giyilenler',
- 'Plajda görülen şeyler','Yuvarlak şeyler','Güzel kokan şeyler','Hastanede görülen şeyler',
- 'Çorba çeşitleri','Peynir çeşitleri ve peynirli lezzetler','Ağaç türleri','Çiçekler','Kuşlar',
- 'Avrupa ülkeleri','Böcekler','Bilgisayar ve parçaları','Banyoda bulunanlar','Markette satılanlar',
- 'Annelerin klasik sözleri','Öğretmenlerin klasik sözleri','Okula/işe geç kalma bahaneleri',
- 'Düğünde görülen şeyler','Köyde görülen şeyler','Mangalda pişenler','Renk isimleri',
- 'Sıcak içecekler','Uçakta olan şeyler','Çantadan çıkabilecek şeyler','Pazarda satılanlar',
- 'Tekerleği olan şeyler','Soğukken yenen yiyecekler','Evde ses çıkaran şeyler',
+ {c:'Türkiye’nin illeri',k:'il'},
+ {c:'İller (A harfiyle)',k:'il',L:'A'},
+ {c:'İller (B harfiyle)',k:'il',L:'B'},
+ {c:'İller (K harfiyle)',k:'il',L:'K'},
+ {c:'İstanbul’un ilçeleri',k:'ilce'},
+ {c:'Dünya ülkeleri',k:'ulke'},
+ {c:'Ülkeler (A harfiyle)',k:'ulke',L:'A'},
+ {c:'Ülkeler (B harfiyle)',k:'ulke',L:'B'},
+ {c:'Ülkeler (K harfiyle)',k:'ulke',L:'K'},
+ {c:'Ülkeler (M harfiyle)',k:'ulke',L:'M'},
+ {c:'Ülkeler (S harfiyle)',k:'ulke',L:'S'},
+ {c:'Avrupa ülkeleri',k:'avrupa'},
+ {c:'Afrika ülkeleri',k:'afrika'},
+ {c:'Dünya başkentleri',k:'baskent'},
 ];
 
 // sahne: {k:tür, q:görev, a,b: tartışmada taraflar}
@@ -688,6 +699,23 @@ const cleanTxt=(s,n)=>[...String(s==null?'':s).replace(/[\u0000-\u001f\u007f\u20
 const normTR=s=>String(s).toLocaleLowerCase('tr').replace(/â/g,'a').replace(/î/g,'i').replace(/û/g,'u').replace(/[^\p{L}\p{N}]/gu,'');
 const num=(x,a,b,d)=>{x=Number(x);return Number.isFinite(x)?Math.min(b,Math.max(a,x)):d};
 const lowTR=s=>s.toLocaleLowerCase('tr');
+/* Ping Pong: kapalı listeli kategoriler için doğrulama (harf/aksan duyarsız, tek harf yazım hatası affedilir) */
+const foldTR=s=>normTR(s).replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u');
+const off1=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++e>1)return false;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}return e+(a.length-i)+(b.length-j)<=1};
+const pgCache={};
+function pgBuild(ci){
+ if(pgCache[ci])return pgCache[ci];
+ const c=PING[ci],g=GEO[c.k].split('|').map(x=>x.split('=')).filter(f=>!c.L||foldTR(f[0])[0]===c.L.toLowerCase());
+ const map=new Map(),keys=[];
+ g.forEach((forms,i)=>forms.forEach(f=>{const k=foldTR(f);if(k&&!map.has(k)){map.set(k,i);if(k.length>=6)keys.push([k,i])}}));
+ return pgCache[ci]={g,map,keys};
+}
+function pgFind(P,k){
+ if(P.map.has(k))return P.map.get(k);
+ if(k.length<6)return -1;
+ const hit=new Set();for(const [x,i] of P.keys)if(off1(k,x))hit.add(i);
+ return hit.size===1?[...hit][0]:-1;
+}
 
 function createEngine({hostPid,hostName,code,send,onSnapshot,pickQ,restore}){
  const fresh=()=>({s:0,plays:0,votes:0,oracle:0,wins:{bil:0,yakin:0,ping:0,sahne:0}});
@@ -871,7 +899,8 @@ function createEngine({hostPid,hostName,code,send,onSnapshot,pickQ,restore}){
  function pgStart(){
   G.ph='pg';const D=G.D,spoken=G.x.where==='yakin',base=spoken?20000:35000;
   S.T={[D.a]:base,[D.b]:base};S.used=new Set();S.count=0;S.vetoEnd=0;S.turnStart=0;S.note=0;
-  Object.assign(G.x,{sub:'count',cat:PING[pickQ('ping',PING.length)],spoken,act:Math.random()<.5?D.a:D.b,turn:1,words:[],veto:{[D.a]:2,[D.b]:2},note:null,count:0});
+  const ci=pickQ('ping',PING.length);S.pg=pgBuild(ci);S.ci=ci;
+  Object.assign(G.x,{sub:'count',cat:PING[ci].c,total:S.pg.g.length,all:false,spoken,act:Math.random()<.5?D.a:D.b,turn:1,words:[],veto:{[D.a]:2,[D.b]:2},note:null,count:0});
   setDl(3200);after(3200,()=>{G.x.sub='play';S.turnStart=T;setDl(0);push()});
  }
  const pgTurn=to=>{G.x.act=to;G.x.turn++;S.turnStart=T};
@@ -881,16 +910,20 @@ function createEngine({hostPid,hostName,code,send,onSnapshot,pickQ,restore}){
   if(charge>=S.T[p.id])return pgLose(p.id);
   let w='';
   if(!x.spoken){
-   w=cleanTxt(m.w,28);const k=normTR(w);if(!k)return;
-   if(S.used.has(k)){x.note={to:p.id,k:'dup',w,n:++S.note};return push()}
-   S.used.add(k);
+   w=cleanTxt(m.w,28);const k=foldTR(w);if(!k)return;
+   const gi=pgFind(S.pg,k);
+   if(gi<0){x.note={to:p.id,k:'bad',w,n:++S.note};return push()}
+   w=S.pg.g[gi][0];
+   if(S.used.has(gi)){x.note={to:p.id,k:'dup',w,n:++S.note};return push()}
+   S.used.add(gi);
   }
   S.T[p.id]-=charge;S.count++;x.count=S.count;
   x.words.push({w,by:p.id,i:S.count});if(x.words.length>14)x.words.shift();
   pgTurn(other(p.id));S.vetoEnd=T+(x.spoken?3500:5500);x.note=null;push();
+  if(!x.spoken&&S.used.size>=S.pg.g.length){x.all=true;pgLose(other(p.id))}
  }
  function pgVeto(p,m){
-  const x=G.x;if(G.ph!=='pg'||x.sub!=='play'||p.id!==x.act||m.turn!==x.turn||T>S.vetoEnd+900||x.veto[p.id]<=0)return;
+  const x=G.x;if(G.ph!=='pg'||x.sub!=='play'||!x.spoken||p.id!==x.act||m.turn!==x.turn||T>S.vetoEnd+900||x.veto[p.id]<=0)return;
   const last=x.words[x.words.length-1];if(!last||last.x||last.by===p.id)return;
   const charge=T-S.turnStart;if(charge>=S.T[p.id])return pgLose(p.id);
   S.T[p.id]-=charge;x.veto[p.id]--;last.x=true;S.count=Math.max(0,S.count-1);x.count=S.count;
@@ -899,7 +932,7 @@ function createEngine({hostPid,hostName,code,send,onSnapshot,pickQ,restore}){
  function pgLose(id){
   const x=G.x;if(G.ph!=='pg'||x.sub!=='play')return;
   reset();S.T[id]=0;x.sub='end';x.loser=id;S.vetoEnd=0;push();
-  after(2200,()=>finish({w:other(id),detail:{t:'pg',cat:x.cat,count:S.count,loser:id,left:S.T[other(id)],words:x.words}}));
+  after(2200,()=>finish({w:other(id),detail:{t:'pg',cat:x.cat,count:S.count,loser:id,left:S.T[other(id)],words:x.words,all:!!x.all,total:x.total}}));
  }
 
  /* ---- 4) Sahne ---- */
@@ -1037,7 +1070,7 @@ const EMOS=['👏','😂','🔥','😱','🤡','❤️'];
 const TYPES={
  bil:{ic:'⚡',name:'Bil Bakalım',short:'Aynı soru, ilk doğru kapar',uzak:['Soru ikinizin ekranında aynı anda açılır.','Doğruya ilk basan sayıyı alır; hız kendi telefonunda ölçülür.','Yanlış basan o soruda yanar. 2 sayı yapan kazanır.']},
  yakin:{ic:'🎯',name:'Kim Daha Yakın',short:'Sayıyı tahmin et',uzak:['İkiniz de kendi telefonunda tahmin yazıp ✓ ile kilitleyin.','Doğruya en yakın olan kazanır. Tam isabet 2 puan!','Rakip tahminini göremez. Eşitlikte hızlı olan alır.']},
- ping:{ic:'🏓',name:'Ping Pong',short:'Sırayla say, süren bitmesin',uzak:['Sıran gelince kategoriden bir şey yazıp gönder. Tekrar yasak.','Herkesin 35 saniyesi var; süresi biten kaybeder.','Rakip saçmaladıysa hemen “Sayılmaz!” bas (2 hak).'],yakin:['Sıran gelince yüksek sesle bir şey söyle, “Söyledim”e bas.','Herkesin 20 saniyesi var; süresi biten kaybeder.','Rakip saçmaladıysa 3 sn içinde “Sayılmaz!” bas (2 hak).']},
+ ping:{ic:'🏓',name:'Ping Pong',short:'Sırayla say, süren bitmesin',uzak:['Kategori hep il, ülke, başkent gibi net cevaplı. Sıran gelince birini yazıp gönder.','Cevapları oyun kendi kontrol eder: listede olmayan ya da tekrar eden kabul edilmez.','Herkesin 35 saniyesi var; süresi biten kaybeder.'],yakin:['Sıran gelince yüksek sesle bir şey söyle, “Söyledim”e bas.','Herkesin 20 saniyesi var; süresi biten kaybeder.','Rakip saçmaladıysa 3 sn içinde “Sayılmaz!” bas (2 hak).']},
  sahne:{ic:'🎤',name:'Sahne',short:'Seyirci oylar',uzak:['İkiniz de cevabınızı gizlice yazın (75 sn).','Diğerleri kimin yazdığını görmeden oylar.','Çok oy alan kazanır.'],yakin:['Sırayla 30 saniye sahneye çıkın.','Anlat, savun, ikna et ya da canlandır.','Diğerleri kendi telefonundan gizli oy verir.']},
 };
 const rulesOf=(type,where)=>(where==='yakin'&&TYPES[type].yakin)||TYPES[type].uzak;
@@ -1551,11 +1584,11 @@ SCREENS.yk=(v,me)=>{
 SCREENS.pg=(v,me)=>{
  const mine=isDuelist(v,me.id),ids=duoOf(v,me),spoken=v.x.spoken;
  const s=render(`${duelHead(v,'🏓 Ping Pong')}
-  <div class="pcat"><small>KATEGORİ</small><b>${esc(v.x.cat)}</b></div>
+  <div class="pcat"><small>KATEGORİ</small><b>${esc(v.x.cat)}</b>${v.x.total?`<em>toplam ${v.x.total} cevap var</em>`:''}</div>
   <div class="clocks">${ids.map(id=>`<div class="ck" data-ck="${id}" style="--pc:${col(v,id)}"><small>${esc(P(v,id).n)}${id===me.id?' (sen)':''}</small><b></b></div>`).join('')}</div>
   <div class="feed"></div>
   <div class="status"></div>
-  ${mine?`<button class="veto" data-tap="veto">✋ Sayılmaz! (<em>2</em>)</button>${spoken?'<button class="btn" data-tap="said">SÖYLEDİM ✔</button>':'<div class="wform"><input type="text" maxlength="28" placeholder="Yaz ve gönder" aria-label="Cevabın" autocomplete="off" autocapitalize="sentences" enterkeyhint="send"><button class="btn" data-tap="send">Gönder</button></div>'}`:emoBar()}`,
+  ${mine?`${spoken?'<button class="veto" data-tap="veto">✋ Sayılmaz! (<em>2</em>)</button>':''}${spoken?'<button class="btn" data-tap="said">SÖYLEDİM ✔</button>':'<div class="wform"><input type="text" maxlength="28" placeholder="Yaz ve gönder" aria-label="Cevabın" autocomplete="off" autocapitalize="sentences" enterkeyhint="send"><button class="btn" data-tap="send">Gönder</button></div>'}`:emoBar()}`,
   'ping',{send:send,said:()=>say(''),veto:()=>{const x=S.V.x;if(x.act===me.id)act('veto',{turn:x.turn})}});
  const input=$('input',s),feed=$('.feed',s),status=$('.status',s);
  let turn=-1,turnAt=0,noteN=0,count=-1,lastSec=99,sentTurn=-1;
@@ -1577,14 +1610,15 @@ SCREENS.pg=(v,me)=>{
   s.classList.toggle('mine',my);s.style.setProperty('--soft',mine?rgba(col(v,me.id),.35):'transparent');
   if(x.note&&x.note.n!==noteN){
    noteN=x.note.n;
-   if(x.note.to===me.id){toast(x.note.k==='dup'?`“${x.note.w}” zaten söylendi!`:`✋ ${x.note.w?'“'+x.note.w+'” ':''}sayılmadı, başka söyle!`);sfx.veto();vib([40,40,40])}
+   if(x.note.to===me.id){toast(x.note.k==='dup'?`“${x.note.w}” zaten söylendi!`:x.note.k==='bad'?`“${x.note.w}” bu kategoride yok! Başka dene`:`✋ ${x.note.w?'“'+x.note.w+'” ':''}sayılmadı, başka söyle!`);sfx.veto();vib([40,40,40])}
    else if(x.note.k==='veto')sfx.veto();
   }
   if(x.sub==='play')setH(status,my?`🗣️ SIRA SENDE<small>${spoken?'Söyle ve “Söyledim”e bas':'Hızlı yaz, süren akıyor'}</small>`:mine?'👂 Rakibin sırası':`Sıra ${nm(v,x.act)}`);
+  else if(x.sub==='end'&&x.all)setH(status,'🏁 Tüm cevaplar söylendi!<small>Son cevabı veren kazandı</small>');
   else if(x.sub==='end')setH(status,x.loser===me.id?'⏰ Süren bitti!':mine?'🏆 Senin!':`⏰ ${nm(v,x.loser)} süreye yenildi`);
   if(mine){
    const b=$('[data-tap="said"]',s)||$('[data-tap="send"]',s);b.disabled=!my;
-   setT($('.veto em',s),x.veto[me.id]);
+   if(spoken)setT($('.veto em',s),x.veto[me.id]);
   }
  }
  return {up:paintP,tick(){
@@ -1595,7 +1629,7 @@ SCREENS.pg=(v,me)=>{
    setT($(`[data-ck="${id}"] b`,s),(t/1000).toFixed(1));
    if(run&&id===me.id){const sec=Math.ceil(t/1000);if(sec<=5&&sec>0&&sec!==lastSec){lastSec=sec;sfx.tick()}}
   }
-  if(mine){const show=x.sub==='play'&&x.act===me.id&&x.veto[me.id]>0&&x.vleft-(now-S.at)>0&&x.words.length>0&&!x.words[x.words.length-1].x;$('.veto',s).classList.toggle('show',show)}
+  if(mine&&spoken){const show=x.sub==='play'&&x.act===me.id&&x.veto[me.id]>0&&x.vleft-(now-S.at)>0&&x.words.length>0&&!x.words[x.words.length-1].x;$('.veto',s).classList.toggle('show',show)}
  }};
 };
 
@@ -1688,7 +1722,7 @@ function detailHTML(v){
   const diff=t.v.map(x=>x===null?Infinity:Math.abs(x-t.ans)),span=Math.max(1,...diff.filter(x=>x!==Infinity))*1.12,ids=[d.a,d.b];
   return `<p>${esc(t.q)}</p><div class="answer">${fmtNum(t.ans,t.yr)} ${t.yr?'':esc(t.unit)}</div><div class="nline"><span class="truth">🎯</span>${t.v.map((x,i)=>x===null?'':`<i class="mark m${i}" style="--pc:${col(v,ids[i])};left:${Math.max(2,Math.min(98,50+(x-t.ans)/span*46))}%"></i>`).join('')}</div>${t.v.map((x,i)=>`<p>${nm(v,ids[i])}: ${x===null?'tahmin yok':`<b>${fmtNum(x,t.yr)}</b> · ${diff[i]===0?'TAM İSABET 🎯':'fark '+diff[i].toLocaleString('tr-TR')}`}</p>`).join('')}${t.tie?'<p>Aynı uzaklık: hızlı olan aldı.</p>':''}`;
  }
- if(t.t==='pg')return `<p>Kategori: <b>${esc(t.cat)}</b></p><div class="scoreline">${t.count} cevap</div><p>${nm(v,t.loser)} süreye yenildi. Rakibin kalan süresi: <b>${(t.left/1000).toFixed(1)} sn</b></p>${t.words.some(w=>w.w)?`<div class="feed">${t.words.map(w=>`<span class="w ${w.x?'x':''}" style="--pc:${col(v,w.by)}">${esc(w.w)}</span>`).join('')}</div>`:''}`;
+ if(t.t==='pg')return `<p>Kategori: <b>${esc(t.cat)}</b></p><div class="scoreline">${t.count} cevap</div>${t.all?`<p>🏁 Kategorideki <b>${t.total}</b> cevabın hepsi söylendi, son cevabı veren kazandı!</p>`:`<p>${nm(v,t.loser)} süreye yenildi. Rakibin kalan süresi: <b>${(t.left/1000).toFixed(1)} sn</b></p>`}${t.words.some(w=>w.w)?`<div class="feed">${t.words.map(w=>`<span class="w ${w.x?'x':''}" style="--pc:${col(v,w.by)}">${esc(w.w)}</span>`).join('')}</div>`:''}`;
  if(t.t==='sh'){
   if(t.empty)return `<p>${esc(t.q)}</p><p>İkisi de boş bıraktı 🙈</p>`;
   const max=Math.max(1,t.cards.reduce((a,c)=>a+c.n,0));
