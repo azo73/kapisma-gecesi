@@ -24,3 +24,6 @@ BİLMEN GEREKENLER
   Bu sunucuların süreklilik garantisi yoktur. Oyun tutarsa kendi sunucuna
   ya da Firebase gibi bir servise geçmek gerekir.
 - Bir ağda (okul, iş yeri wifi) bağlanmazsa mobil veri dene.
+- Ana ekrandaki "şu an N kişi çevrimiçi" sayacı gerçektir, uydurma sayı yoktur.
+  Her açılışta rastgele kısa bir kimlik yayınlanır; ad, oda ya da konum bilgisi
+  gitmez, hiçbir şey saklanmaz. 3 kişiden azsa sayaç görünmez.
