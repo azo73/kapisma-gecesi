@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0e0b1f">
-<title>Kapışma Gecesi</title>
+<title>Kapış!</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Online parti oyunu: oda kur, arkadaşların kendi telefonundan katılsın. Teke tek düellolar, seyirci oyu.">
-<meta property="og:title" content="Kapışma Gecesi">
+<meta property="og:title" content="Kapış!">
 <meta property="og:description" content="Online parti oyunu: oda kur, arkadaşların kendi telefonundan katılsın. Teke tek düellolar, seyirci oyu.">
 <meta property="og:image" content="https://azo73.github.io/kapisma-gecesi/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +44,8 @@ h2{font-size:24px;font-weight:900;text-align:center;line-height:1.2}
 h1{line-height:1}
 h1 span{display:block;font-size:clamp(44px,15vw,66px);font-weight:900}
 h1 em{display:block;font-style:normal;font-weight:900;font-size:clamp(38px,13vw,58px);color:var(--yellow)}
+h1.one span{font-size:clamp(66px,22vw,100px)}
+h1 b{color:var(--yellow);font-weight:900}
 .hero p{color:var(--mut);font-size:14px;max-width:300px;line-height:1.5}
 .vsdemo{display:flex;align-items:center;gap:14px}
 .av{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-size:40px;animation:bob 1.6s ease-in-out infinite}
@@ -314,7 +316,7 @@ textarea{width:100%;min-height:96px;resize:none;border-radius:14px;background:va
  .podium{min-height:140px}.pod.p1 .pb{height:80px}.pod.p2 .pb{height:58px}.pod.p3 .pb{height:42px}.pod .pn span{font-size:20px}
  .tc small{display:none}.seg button{padding:6px 4px}.vsmid ul{font-size:12.5px;gap:3px}.ticon{font-size:30px}.pcard{padding:8px 40px}.pcard b{font-size:21px}
  .prompt{font-size:17px;padding:11px}.ring{width:108px;height:108px}.ring span{width:88px;height:88px;font-size:34px}
- .av{width:58px;height:58px;font-size:30px}h1 span{font-size:46px}h1 em{font-size:40px}.champ .crown{font-size:36px}.champ b{font-size:25px}
+ .av{width:58px;height:58px;font-size:30px}h1 span{font-size:46px}h1 em{font-size:40px}h1.one span{font-size:68px}.champ .crown{font-size:36px}.champ b{font-size:25px}
 }
 </style>
 </head>
@@ -2096,7 +2098,7 @@ function showHome(opt={}){
  const s=render(`
   <button class="icon-btn" data-do="mute" aria-label="Ses">${store.mute?'🔇':'🔊'}</button>
   <div class="hero">
-   <h1><span>KAPIŞMA</span><em>GECESİ</em></h1>
+   <h1 class="one"><span>KAPIŞ<b>!</b></span></h1>
    <span class="online">🌍 ONLINE</span>
    ${code?`<p>🎉 <b>${code}</b> odasına davetlisin!<br>Adını yaz ve gir.</p>`:'<div class="vsdemo"><div class="av a">😎</div><b>VS</b><div class="av b">🤓</div></div><p>Herkes kendi telefonundan. Biri oda kurar, diğerleri kodla katılır.</p>'}
   </div>
@@ -2140,7 +2142,7 @@ function copyText(text,done){
  const fallback=()=>{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();ok?done():toast(text,6000)};
  try{navigator.clipboard.writeText(text).then(done,fallback)}catch(e){fallback()}
 }
-const inviteText=code=>hosted()?`Kapışma Gecesi odama gel! Kod: ${code}\n${inviteLink(code)}`:`Kapışma Gecesi odama gel! Kod: ${code}`;
+const inviteText=code=>hosted()?`Kapış! odama gel. Kod: ${code}\n${inviteLink(code)}`:`Kapış! odama gel. Kod: ${code}`;
 const shareRow=code=>`<div class="share"><button class="btn ghost small" data-do="copy">🔗 ${hosted()?'Linki':'Kodu'} kopyala</button><a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(inviteText(code))}">💬 WhatsApp</a></div>`;
 const copyInvite=()=>{const c=S.room.code;copyText(hosted()?inviteLink(c):c,()=>toast('Kopyalandı ✔'))};
 
@@ -2700,7 +2702,7 @@ function cardBlob(v){
   const F=(w,s)=>`${w} ${s}px Rubik,system-ui,-apple-system,"Segoe UI",sans-serif`;
   const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#2a1a5e');bg.addColorStop(1,'#120b2b');g.fillStyle=bg;g.fillRect(0,0,W,H);
   g.globalAlpha=.07;for(let i=0;i<14;i++){g.fillStyle=COLORS[i%8];g.beginPath();g.arc((i*197)%W,(i*263)%H,60+(i%4)*34,0,7);g.fill()}g.globalAlpha=1;
-  g.textAlign='center';g.fillStyle='#ffd23f';g.font=F(900,76);g.fillText('KAPIŞMA GECESİ',W/2,140);
+  g.textAlign='center';g.fillStyle='#ffd23f';g.font=F(900,76);g.fillText('KAPIŞ!',W/2,140);
   g.fillStyle='#b9aee6';g.font=F(500,34);g.fillText(`${v.pl.length} kişi · ${v.n} düello`,W/2,196);
   const champs=L.filter(p=>p.s===L[0].s);
   g.font=F(400,150);g.fillText(champs.length>1?'🤝':'👑',W/2,370);
@@ -2727,7 +2729,7 @@ function cardBlob(v){
    });
   }
   g.textAlign='center';g.fillStyle='#ffd23f';g.font=F(900,40);g.fillText('Sen de kapış! 👇',W/2,H-110);
-  g.fillStyle='#b9aee6';g.font=F(500,32);g.fillText(hosted()?(location.host+location.pathname.replace(/index\.html$/,'')).replace(/\/$/,''):'Kapışma Gecesi',W/2,H-60);
+  g.fillStyle='#b9aee6';g.font=F(500,32);g.fillText(hosted()?(location.host+location.pathname.replace(/index\.html$/,'')).replace(/\/$/,''):'Kapış!',W/2,H-60);
   c.toBlob(b=>res(b),'image/png');
  });
 }
@@ -2737,11 +2739,11 @@ async function shareCard(){
   toast('Kart hazırlanıyor… 🖼️');
   const v=S.V;try{await document.fonts.ready}catch(e){}
   const blob=await cardBlob(v);if(!blob)throw 0;
-  const file=new File([blob],'kapisma-gecesi.png',{type:'image/png'});
+  const file=new File([blob],'kapis-sonuc.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){
-   try{await navigator.share({files:[file],title:'Kapışma Gecesi',text:'Kapışma Gecesi sonucu 🏆'});return}catch(e){if(e&&e.name==='AbortError')return}
+   try{await navigator.share({files:[file],title:'Kapış!',text:'Kapış sonucu 🏆'});return}catch(e){if(e&&e.name==='AbortError')return}
   }
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kapisma-gecesi.png';document.body.appendChild(a);a.click();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kapis-sonuc.png';document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Kart indirildi ✔');
  }catch(e){toast('Kart oluşturulamadı 😕')}
 }
@@ -2759,7 +2761,7 @@ SCREENS.final=(v,me)=>{
   <div class="row"><button class="btn ghost small" data-do="card">🖼️ Kartı paylaş</button><button class="btn ghost small" data-do="share">Sonucu kopyala</button></div>
   <div class="row">${host?'<button class="btn ghost small" data-do="lobby">Lobiye dön</button>':'<button class="btn ghost small" data-do="out">Odadan çık</button>'}</div>`,'result',{
   golden:()=>act('golden'),again:()=>act('again'),lobby:()=>act('lobby'),out:leave,card:shareCard,
-  share:()=>{const v=S.V,L=ranked(v),t=titles(v);copyText('🏆 Kapışma Gecesi sonucu\n'+L.map((p,k)=>`${rankNo(L,k)}. ${p.n}: ${p.s} puan (${t(p)})`).join('\n')+(hosted()?'\n'+location.origin+location.pathname:''),()=>toast('Kopyalandı ✔'))},
+  share:()=>{const v=S.V,L=ranked(v),t=titles(v);copyText('🏆 Kapış sonucu\n'+L.map((p,k)=>`${rankNo(L,k)}. ${p.n}: ${p.s} puan (${t(p)})`).join('\n')+(hosted()?'\n'+location.origin+location.pathname:''),()=>toast('Kopyalandı ✔'))},
  });
  clickLock=performance.now()+700;sfx.win();setTimeout(()=>{if(S&&S.V&&S.V.ph==='final'){confetti(160);sfx.streak()}},1700);
  return {up(v){const L=ranked(v);setH($('[data-board]',s),board(v,L,titles(v)));setH($('[data-moments]',s),momentsHTML(v))}};
