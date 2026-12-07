@@ -1,0 +1,26 @@
+#TITLE
+CORE: Odak Zamanlayıcı
+#SHORT
+Odaklan, XP kazan, serini koru. Lig, odalar ve haftalık özet kartı.
+#FULL
+CORE, ders çalışırken ve iş yaparken derin odaklanmanı sağlayan bir odak zamanlayıcısıdır. Geri sayım ya da kronometre ile oturum başlat, her tamamlanan oturumdan XP kazan, serini koru ve ilerlemeni zamanla gör.
+
+NELER VAR
+• Odak zamanlayıcı: 15, 25, 50, 90 dakika ya da kendi süren; geri sayım ve kronometre
+• Ders etiketleri: ders, dil, kodlama, kitap ve kendi etiketlerin; hangi konuya ne kadar çalıştığını gör
+• XP ve seviyeler: her oturum XP kazandırır; XP ile yeni aura temaları aç
+• Seri ve hedefler: günlük ve haftalık hedef belirle, serini koru; gerektiğinde seri koruma hakkı kullan
+• Lig: liderlik tablosunda diğer kullanıcılarla karşılaş
+• Arkadaşlar: arkadaşlarını ekle ve bu haftaki odak sürelerini birlikte sırala
+• Odalar: bir kodla ya da hazır odalarda başkalarıyla aynı anda çalış
+• Haftalık özet kartı: her hafta sonunda toplam odak süreni, en iyi günü ve serini tek bir kartta gör; resim olarak paylaş
+• Sınav geri sayımı, başarımlar ve koleksiyon (her oturumla büyüyen orman ya da galaksi)
+• Odak sesleri ve hatırlatıcılar
+• 6 dil: Türkçe, İngilizce, Almanca, Kürtçe, Çince ve Rusça
+
+HESAP VE VERİ
+Hesap açmadan kullanabilirsin; ilerlemen bu cihazda kalır. Hesap açarsan ilerlemen bulutta saklanır ve bir kısmı liderlik tablosunda görünür. Hesabını ve verilerini uygulamadan istediğin zaman silebilirsin. Ayrıntılar gizlilik bildiriminde: corefocus.com.tr/gizlilik/
+
+CORE ücretsizdir.
+#NEW
+İlk sürüm.

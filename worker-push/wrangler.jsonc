@@ -1,0 +1,17 @@
+{
+  // CORE anında bildirim Worker'ı (siteyi yayınlayan ana Worker'dan AYRIDIR). Dağıtım: bu klasörde `npx wrangler deploy`.
+  "name": "core-push",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Her 15 dakikada bir. Kurallar src/lib/pushSlots.js (TICK_MINS = 15) ile eşleşir; sıklığı değiştirirseniz orayı da değiştirin.
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    // Firebase proje kimliği (Firebase Console > Project settings > General > Project ID)
+    "FIREBASE_PROJECT_ID": "",
+    // Çalışma başına en fazla alt istek. Ücretsiz Workers planı: 50 (bırakın 45). Ücretli planda 900 yapabilirsiniz.
+    "MAX_SUBREQUESTS": "45"
+  },
+  "observability": { "enabled": true }
+}

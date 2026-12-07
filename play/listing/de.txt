@@ -1,0 +1,26 @@
+#TITLE
+CORE: Fokus-Timer
+#SHORT
+Fokussieren, XP sammeln, Serie halten. Liga, Lernräume und Wochenrückblick.
+#FULL
+CORE ist ein Fokus-Timer, der dir beim Lernen und Arbeiten hilft, dich tief zu konzentrieren. Starte eine Sitzung mit Countdown oder Stoppuhr, sammle für jede abgeschlossene Sitzung XP, halte deine Serie am Leben und sieh, wie dein Fortschritt wächst.
+
+DAS STECKT DRIN
+• Fokus-Timer: 15, 25, 50 oder 90 Minuten oder eine eigene Dauer; Countdown und Stoppuhr
+• Fach-Tags: Lernen, Sprache, Programmieren, Lesen und eigene Tags; sieh, wie viel Zeit auf jedes Thema entfällt
+• XP und Level: Jede Sitzung bringt XP; damit schaltest du neue Aura-Designs frei
+• Serien und Ziele: Lege Tages- und Wochenziele fest und halte deine Serie; nutze bei Bedarf einen Serienschutz
+• Liga: Vergleiche dich in der Bestenliste mit anderen Nutzern
+• Freunde: Füge Freunde hinzu und vergleicht eure Fokuszeit dieser Woche
+• Räume: Lerne gleichzeitig mit anderen, per Raumcode oder in fertigen Räumen
+• Wochenrückblick-Karte: Sieh am Ende jeder Woche Gesamtfokuszeit, besten Tag und Serie auf einer Karte und teile sie als Bild
+• Prüfungs-Countdown, Erfolge und eine Sammlung (ein Wald oder eine Galaxie, die mit jeder Sitzung wächst)
+• Fokus-Klänge und Erinnerungen
+• 6 Sprachen: Türkisch, Englisch, Deutsch, Kurdisch, Chinesisch und Russisch
+
+KONTO UND DATEN
+Du kannst CORE ohne Konto nutzen; dein Fortschritt bleibt dann auf diesem Gerät. Wenn du ein Konto anlegst, wird dein Fortschritt in der Cloud gespeichert und ein Teil davon erscheint in der Bestenliste. Dein Konto und deine Daten kannst du jederzeit in der App löschen. Details stehen in der Datenschutzerklärung: corefocus.com.tr/de/privacy/
+
+CORE ist kostenlos.
+#NEW
+Erste Version.
