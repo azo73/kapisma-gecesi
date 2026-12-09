@@ -1,29 +1,17 @@
-KAPIŞ! - ONLINE SÜRÜM
+KAPIŞMA GECESİ - YAYINLAMA
 
-NASIL OYNANIR
-1) Siteyi aç, adını yaz, "ODA KUR".
-2) Çıkan 5 haneli kodu ya da davet linkini arkadaşlarına yolla.
-3) Herkes kendi telefonundan girer. 2-12 kişi. Kurucu başlatır.
+1) Web (Vercel)
+   VS Code'da bu klasörü aç, terminale şunu yaz:  npx.cmd vercel --prod
+   "Link to existing project?" sorusuna n de, isim olarak kapisma-gecesi yaz.
+   Kuşatma, Prensin Yolu ya da KAGE DUEL projesini seçme, üstüne yazar.
+   Telefonda linki açıp "Ana ekrana ekle" deyince uygulama gibi çalışır.
 
-SİTEYE ALMA (GitHub Pages)
-Bu dosyalar "kapisma-gecesi-paketi" klasörünün içinde durur (index.html en üstte).
-VS Code terminalinde o klasördeyken sırayla yaz:
-   git add .
-   git commit -m "Online surum"
-   git push
-Sonra github.com/azo73/kapisma-gecesi deposunda:
-   Settings > Pages > Deploy from a branch > main, /(root) > Save
-(Depo Public olmalı. Private ise: Settings > General > en altta Change visibility.)
-Birkaç dakika sonra adres: https://azo73.github.io/kapisma-gecesi/
-İçteki "kapisma-gecesi" klasörü eski (ikiye bölünen) sürüm; istersen silebilirsin.
+2) Soru eklemek istersen (index.html içinde)
+   BIL    : ['Kategori','Soru','DOĞRU','yanlış','yanlış','yanlış']
+   YAKIN  : ['Soru', cevap, 'birim']   (cevap yılsa sona ,1 ekle)
+   PING   : kategori adı
+   SAHNE  : {k:'Anlat', q:'görev'}  tartışma için a:'taraf 1', b:'taraf 2'
 
-BİLMEN GEREKENLER
-- Kurucunun telefonu oyunun sunucusu gibi çalışır: ekranı açık, sayfa açık kalmalı.
-- Telefonlar ücretsiz herkese açık MQTT sunucuları üzerinden haberleşir
-  (HiveMQ, olmazsa EMQX ya da Mosquitto). Mesajlar oda koduyla şifrelenir.
-  Bu sunucuların süreklilik garantisi yoktur. Oyun tutarsa kendi sunucuna
-  ya da Firebase gibi bir servise geçmek gerekir.
-- Bir ağda (okul, iş yeri wifi) bağlanmazsa mobil veri dene.
-- Ana ekrandaki "şu an N kişi çevrimiçi" sayacı gerçektir, uydurma sayı yoktur.
-  Her açılışta rastgele kısa bir kimlik yayınlanır; ad, oda ya da konum bilgisi
-  gitmez, hiçbir şey saklanmaz. 3 kişiden azsa sayaç görünmez.
+3) Not
+   Vercel'in ücretsiz (Hobby) planı ticari kullanıma açık değil; reklam
+   koyacaksan Pro plana geçmen gerekir.
