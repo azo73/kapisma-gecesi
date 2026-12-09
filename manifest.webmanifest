@@ -1,7 +1,7 @@
 {
-  "name": "Kapışma Gecesi",
-  "short_name": "Kapışma",
-  "description": "Teke tek düello parti oyunu.",
+  "name": "Kapış!",
+  "short_name": "Kapış",
+  "description": "Online düello parti oyunu.",
   "lang": "tr",
   "id": "./",
   "start_url": "./",
